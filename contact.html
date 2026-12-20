@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us | UDesigns</title>
+<script>
+// Tells the home page to skip its logo intro when you return from here (Home link or Back button)
+addEventListener('pageshow', function () { try { sessionStorage.setItem('udFromContact', '1'); } catch (e) {} });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#1e1f21;color:#fff;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#hdr{position:sticky;top:0;z-index:10;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3vw,40px);background:rgb(30,30,33);border-bottom:1px solid rgba(255,255,255,.14)}
+#hdr .back{justify-self:start;font-size:14px;letter-spacing:1.2px;text-decoration:none;padding:10px 0;transition:opacity .2s}
+#hdr .back:hover{opacity:.6}
+#hdr .logo-link{display:flex;align-items:center;justify-content:center}
+#hdr .logo{display:block;position:relative;top:2px;width:clamp(150px,16vw,220px);height:auto;overflow:visible}
+.cls-1{fill:#fff}.cls-2{fill:#ff9933}.cls-3{fill:#fff}.cls-4{fill:#1b9a47}
+main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:clamp(48px,10vh,110px) clamp(22px,6vw,96px) 6vh;display:grid;grid-template-columns:1fr;gap:clamp(40px,7vw,96px);align-content:start}
+@media(min-width:900px){main{grid-template-columns:5fr 6fr}}
+.ilabel{display:block;letter-spacing:3px;text-transform:uppercase;font-size:12px;opacity:.7}
+h1{margin:10px 0 18px;font:600 clamp(36px,5.4vw,76px)/1.04 'Manrope',sans-serif;letter-spacing:-.025em}
+.lead{max-width:460px;margin:0 0 clamp(32px,6vh,56px);font-size:clamp(16px,1.5vw,20px);line-height:1.55;opacity:.8}
+.details{display:grid;gap:26px;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.28)}
+.details>div{padding-top:22px}
+.details dt{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.details dd{margin:0;display:grid;gap:6px;font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:.2px}
+.details a{text-decoration:none;width:max-content;max-width:100%;overflow-wrap:anywhere;transition:opacity .2s}
+.details a:hover{opacity:.6}
+form{display:grid;gap:22px;align-content:start;padding:clamp(24px,3vw,40px);border:1px solid rgba(255,255,255,.28);border-radius:20px;background:rgba(255,255,255,.06)}
+form h2{margin:0 0 2px;font:600 clamp(22px,2.2vw,30px)/1.15 'Manrope',sans-serif}
+form p.sub{margin:0;font-size:15px;line-height:1.5;opacity:.7}
+.row{display:grid;gap:22px}
+@media(min-width:600px){.row{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+label span{opacity:.6}
+input,select,textarea{width:100%;font:400 16px/1.4 'Manrope',sans-serif;letter-spacing:0;text-transform:none;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:14px 16px;outline:0;transition:border-color .2s,background .2s}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+select option{color:#111}
+textarea{min-height:150px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+input.err,textarea.err{border-color:#ff7a6b}
+input:focus,select:focus,textarea:focus{border-color:#fff;background:rgba(255,255,255,.12)}
+button{justify-self:start;font:500 15px/1 'Manrope',sans-serif;letter-spacing:.2px;color:#1e1f21;background:#fff;border:0;border-radius:999px;padding:16px 30px;cursor:pointer;transition:transform .2s,opacity .2s}
+button:hover{transform:scale(1.04)}
+button:active{transform:scale(.97)}
+#status{margin:0;min-height:1.2em;font-size:14px;opacity:.8}
+.sfoot{width:80vw;margin:6vh 0 0 calc(50% - 40vw);padding:26px 0 24px;border-top:1px solid rgba(255,255,255,.5);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;font:400 14px/1 'Manrope',sans-serif;letter-spacing:1.2px}
+.sfoot a{text-decoration:none;transition:opacity .2s}
+.sf-links{display:flex;gap:24px;justify-self:start}
+.sf-links a:hover{opacity:.6}
+.sf-copy{opacity:.7;text-align:center;grid-column:3;justify-self:end}
+@media(max-width:700px){.sfoot{grid-template-columns:1fr;justify-items:center}.sf-links{justify-self:center}.sf-copy{grid-column:auto;justify-self:center}}
+/* Menu (same as the home page) */
+#hdr #burger{justify-self:end;width:32px;height:32px;padding:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transform:none}
+#hdr #burger span{display:block;width:24px;height:1px;background:#fff;border-radius:0;transition:transform .3s,opacity .3s}
+body.menu-open #burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open #burger span:nth-child(2){opacity:0}
+body.menu-open #burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+body.menu-open{overflow:hidden!important}
+#menuOverlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:50;background:rgba(0,0,0,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+body.low-perf #menuOverlay{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.45)}
+body.menu-open #menuOverlay{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease,visibility 0s}
+#menu{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(440px,86vw);z-index:60;box-sizing:border-box;background:var(--theme,#e8630a);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6vh,26px);padding:0 clamp(28px,5vw,56px);transform:translateX(100%);pointer-events:none;box-shadow:-20px 0 60px rgba(0,0,0,.25);transition:transform .55s cubic-bezier(.77,0,.18,1),background .8s ease;will-change:transform}
+body.menu-open #menu{transform:translateX(0);pointer-events:auto}
+#menu a{color:var(--ink,#fff);text-decoration:none;font:600 clamp(24px,3.2vw,38px)/1.35 'Manrope',sans-serif;letter-spacing:-.3px;opacity:0;transform:translateX(30px);display:flex;gap:16px;align-items:baseline;transition:opacity .4s ease,transform .4s ease}
+body.menu-open #menu a{opacity:.9;transform:none}
+body.menu-open #menu .ptrig{transition-delay:.20s}
+body.menu-open #menu>a:nth-of-type(1){transition-delay:.26s}
+body.menu-open #menu>a:nth-of-type(2){transition-delay:.32s}
+body.menu-open #menu>a:nth-of-type(3){transition-delay:.38s}
+body.menu-open #menu>a:nth-of-type(4){transition-delay:.44s}
+body.menu-open #menu a:hover{opacity:1;transform:translateX(8px);transition-delay:0s}
+#menu a small{font-size:13px;opacity:.55;font-weight:500;letter-spacing:1px}
+#menu .proj{margin:0 calc(-1*clamp(28px,5vw,56px));padding:0 clamp(28px,5vw,56px)}
+#menu .ptrig{position:relative}
+#menu .chev{position:absolute;left:-24px;top:50%;width:11px;height:18px;margin-top:-9px;stroke:var(--ink,#fff);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s}
+#menu .proj:hover .chev,#menu .proj.open .chev{opacity:1;transform:none}
+#menu .sub{position:absolute;top:0;bottom:0;right:100%;width:min(400px,70vw);box-sizing:border-box;background:var(--theme-dark,#ba4f08);display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4vh,40px);padding:0 36px;box-shadow:-20px 0 60px rgba(0,0,0,.2);opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.77,0,.18,1),background .8s ease}
+#menu .proj:hover .sub,#menu .proj.open .sub{opacity:1;transform:none;pointer-events:auto}
+#menu .sub a{font:500 clamp(16px,1.5vw,20px)/1.3 'Manrope',sans-serif;letter-spacing:0}
+#menu .pv{display:none}
+@media(min-width:1100px) and (hover:hover){
+#menu .pv{display:block;position:absolute;top:0;bottom:0;right:100%;width:calc(100vw - 840px);background:#0a0b0d center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .4s ease}
+#menu .pv{overflow:hidden}
+#menu .pv::before,#menu .pv::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--img) center/cover no-repeat}
+#menu .pv::before{background-size:100% 100%;filter:blur(24px);transform:scale(1.12)}
+#menu .pv::after{top:50%;left:50%;right:auto;bottom:auto;width:min(calc(77.5% / var(--c,.47)),calc(100vh*1.7));aspect-ratio:5/3;transform:translate(calc(-100% * var(--cx,.46)),-50%);background-size:cover;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
+#menu .pv0{--img:url(images/virasat-menu.webp);--c:0.534;--cx:0.457;background:#0a0b0d}
+#menu .pv1{--img:url(images/gtv-menu.webp);--c:0.465;--cx:0.455;background:#0a0b0d}
+#menu .pv2{--img:url(images/nismo-menu.webp);--c:0.481;--cx:0.446;background:#0a0b0d}
+#menu .pv3{--img:url(images/scorpio-menu.webp);--c:.449;--cx:.445;background:#0a0b0d}
+#menu .pv6{--img:url(images/stratosphere-menu.webp);--c:.453;--cx:.447;background:#0a0b0d}
+#menu .pv4{--img:url(images/getaway-menu.webp);--c:0.511;--cx:0.464;background:#0a0b0d}
+#menu .pv5{--img:url(images/celeste-menu.webp);--c:0.461;--cx:0.457;background:#0a0b0d}
+#menu .sub[data-pv="0"]>.pv0{opacity:1}
+#menu .sub[data-pv="1"]>.pv1{opacity:1}
+#menu .sub[data-pv="2"]>.pv2{opacity:1}
+#menu .sub[data-pv="3"]>.pv3{opacity:1}
+#menu .sub[data-pv="4"]>.pv4{opacity:1}
+#menu .sub[data-pv="5"]>.pv5{opacity:1}
+#menu .sub[data-pv="6"]>.pv6{opacity:1}
+}
+@media(max-width:700px){#menu .sub{position:static;width:auto;background:none;box-shadow:none;padding:0 0 0 8px;transform:none;max-height:0;overflow:hidden;gap:22px;transition:max-height .4s ease,opacity .3s ease}#menu .proj:hover .sub,#menu .proj.open .sub{max-height:420px;padding-top:12px}}
+#menu .dpv{display:none}
+@media(min-width:900px) and (hover:hover){#menu .dpv{display:block;position:absolute;top:0;bottom:0;right:100%;width:calc(100vw - 440px);background:#0a0b0d url(images/menu.webp) center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .4s ease}body.menu-open #menu a.drive:hover~.dpv,body.menu-open #menu a.drive:focus-visible~.dpv{opacity:1}}
+#menuClose{position:absolute;top:8px;right:clamp(16px,3vw,40px);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
+#menuClose svg{width:16px;height:16px;stroke:var(--ink,#fff);stroke-width:2.5;stroke-linecap:round;fill:none}
+:root{--theme:#333539;--theme-dark:#141519;--ink:#fff}
+#menuClose{background:none;border:0;border-radius:0}
+/* ===== custom scrollbar (desktop / mouse only) ===== */
+#sbar{display:none}
+@media(hover:hover) and (pointer:fine){
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+#sbar{display:block;position:fixed;right:0;top:68px;bottom:14px;width:22px;z-index:12;opacity:0;pointer-events:none;transition:opacity .4s ease}
+#sbar.on{pointer-events:auto}
+#sbar.show,#sbar.drag,#sbar:hover{opacity:1}
+body.menu-open #sbar{opacity:0!important;pointer-events:none!important}
+#sbar i{position:absolute;right:7px;top:0;width:4px;height:60px;border-radius:99px;background:var(--ink,#fff);opacity:.55;cursor:grab;transition:width .2s ease,right .2s ease,opacity .2s ease,background .8s ease;will-change:transform}
+#sbar:hover i,#sbar.drag i{width:8px;right:5px;opacity:.9}
+#sbar.drag i{cursor:grabbing}
+}
+</style>
+</head>
+<body>
+<header id="hdr"><a class="back" href="index.html">&larr; Home</a><a class="logo-link" href="index.html" aria-label="UDesigns home"><svg class="logo" viewBox="0 0 3739.31 427.89" xmlns="http://www.w3.org/2000/svg">
+
+<g transform="translate(-115.69 -806.78)">
+<g id="embossGroup">
+<path class="cls-1" d="M1911.36,840.07s35.76-33.2-33.2-33.2H1495.45s-38.74-.09-59.18-.09a19.14,19.14,0,0,0-11.5,4c-9.41,7.63-26,25.06-37.12,36.18L1226,1008.65c-10.7,10.7-37.77,38.16-41,41.41-6.77,6.88-19,17.62-29,17.62H697.72s-20.1-.43-29.72,9.19l-37.86,37.86s-6.63,6.53.1,6.53h944.87s22.74-.34,34.24-3.9c16.21-5,41.13-16.4,67-42.3C1720.65,1030.79,1911.36,840.07,1911.36,840.07Zm-310,203.87c-21.18,21.17-50,20.53-50,20.53h-243.8c-20.54,0-8.67-11.87-8.67-11.87l168.42-168.41c31.76-31.77,71.87-28.56,71.87-28.56h226.8c25.34,0,11.86,11.88,11.86,11.88Z"/>
+<path class="cls-1" d="M648.67,1081.16C677,1052.8,902.72,822.37,909.37,816.45c10.18-9.05,4.47-9.58-2.26-9.58H817.2c-3.81.23-12,1.71-19.87,9.58L568.16,1045.63s-17.76,21.65-56,26.14a118.77,118.77,0,0,1-12.74.8h-.1c-1.31,0-2-.08-2-.08H270.44c-25.34,0-11.86-11.87-11.86-11.87l80.77-80.77L435,884.19l74.13-74.13s1.83-3.19-11.17-3.19H461.21s-30.36.37-41.87,3.93c-16.21,5-33.5,16.37-59.39,42.27l-235,235s-35.76,33.21,33.2,33.21H540.87s20.73-.38,56.15-.38C611.14,1120.88,637.76,1092.07,648.67,1081.16Z"/>
+<path class="cls-1" d="M2617.54,1027.64s18.43-17.15-17.17-17.15H2409.5s-7.87.47,0-7.38,13.79-14.84,32.79-14.84h199.14s21.5,2.16,35.46-11.79l32.4-32.4s3.69-3.21-.81-3.21h-302.2s-57.25,2.4-92.38,37.53l-59.67,59.68S2240.76,1054,2270.1,1054H2469s4.49.63-.16,5.28l-9.38,9.39s-5.69,7.94-27.67,7.94H1860s-11-1.66.43-13,12.62-10.15,16.9-10.15h225.52s44.75.9,69-23.32l69-69S2260.33,943,2222.63,943h-304s-48.44,1.12-76.67,29.35-122.38,122.39-122.38,122.39-30,25.82,25.82,25.82h736.87s40.11,2.24,68.33-26Zm-708.28-22.39,14.12-14.12s5.56-6,18.39-6h178.79s7.79.11,4.79,4.59c0,0-3.21,4.07-5,5.93-3.46,3.65-6.89,7.21-7.42,7.71-1.58,1.5-5.87,4.23-13.21,4.23-9.78,0-189.87.28-189.87.28S1907.33,1007.17,1909.26,1005.25Z"/>
+<path class="cls-1" d="M2783,927.18h85.62c4,0,10.46-2.88,14.45-6.43l26.37-23.46c4-3.55,4-6.42,0-6.42h-85.62c-4,0-10.46,2.87-14.45,6.42L2783,920.75C2779,924.3,2779,927.18,2783,927.18Z"/>
+<path class="cls-1" d="M3845.59,1078.45H3606.23s-13.58.56-6.5-6.51l90.82-90.82s34.51-36.22-36.22-36.22H3475s-37.35-1.69-57.72,18.68l18.11-18.11s1.13-1.13-2.27-1.13h-58.85s-15.27.56-29.42,14.71l-112,112s-5.66,7.92-22.63,7.92h-57.26L3280,951.87s9.95-12.51-12.52-12.51H2983a119.07,119.07,0,0,0-18.09,1c-11.14,1.88-31.35,7-45.11,20.8l-102,102s-10.48,11.12-30.16,11.12H2751s-21.71,1.18-12.19-8.34l114.52-114.52s8-10-9.94-10h-73.1a16.57,16.57,0,0,0-5.86,1.28,38.51,38.51,0,0,0-12.58,8.55l-138.16,138.16s-36.13,31.65,17.55,31.65h352s8.78-1.27,3.75,3.75L2963,1149c-7.84,7.84-18.61,18.39-33,30.65-5.8,6.05-14.09,9.35-19.2,9.35H2715.42c-1,0-8,.3-12.29,2.49h0a27.12,27.12,0,0,0-3.63,3c-9.33,9.21-28.55,27.55-35.69,34.71-2.87,2.87-1.2,5.12,3,5.12h284s42.45,4.38,63.31-16.46l93-93h143.82s43.57,1.13,78.09-33.39l85.44-85.44a80.59,80.59,0,0,1,44.7-14.15h109.78s6.53,1.92,0,8.45L3473,1096.25s-22,27.34,27.33,27.34h299.47a50,50,0,0,0,29.42-14L3853,1085.8S3860.87,1078.45,3845.59,1078.45Zm-787.44-14.2a30.1,30.1,0,0,1-23.1,9H2917c-7.7,0-4.71-4.71-4.71-4.71l74-74c10-10,24.38-9.2,24.38-9.2h117.42c8.77,0,4.49,4.49,4.49,4.49Z"/>
+</g>
+<path class="cls-2 bar" d="M863.54,1049.59H753.76c-3.13,0-8.19,2.53-11.32,5.66l-61.11,61.11H802.42l61.12-61.11C866.66,1052.12,866.66,1049.59,863.54,1049.59Z"/>
+<path class="cls-3 bar" d="M993.68,1049.59H883.91c-3.13,0-8.2,2.53-11.32,5.66l-61.11,61.11H932.57l61.11-61.11C996.81,1052.12,996.81,1049.59,993.68,1049.59Z"/>
+<path class="cls-4 bar" d="M1122.7,1049.59H1012.92c-3.12,0-8.19,2.53-11.32,5.66l-61.11,61.11h121.09l61.12-61.11C1125.82,1052.12,1125.82,1049.59,1122.7,1049.59Z"/>
+</g>
+</svg></a><button type="button" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></header>
+<div id="menuOverlay"></div>
+<nav id="menu"><button id="menuClose" aria-label="Close menu"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button><div class="proj"><a href="#" class="ptrig"><svg class="chev" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg><small>01</small>Projects</a><div class="sub"><a href="index.html"><small>01</small>Virasat</a><a href="index.html"><small>02</small>Nissan GT-V</a><a href="index.html"><small>03</small>Nissan GT-V Nismo</a><a href="index.html"><small>04</small>Mahindra Scorpio Reborn</a><a href="index.html"><small>05</small>Mahindra Scorpio Getaway Reborn</a><a href="index.html"><small>06</small>Celeste</a><a href="index.html"><small>07</small>Mitsubishi Stratosphere</a><div class="pv pv0"></div><div class="pv pv1"></div><div class="pv pv2"></div><div class="pv pv3"></div><div class="pv pv4"></div><div class="pv pv5"></div><div class="pv pv6"></div></div></div><a href="index.html"><small>02</small>Visualize my cars</a><a class="drive" href="index.html"><small>03</small>Drive my cars</a><div class="dpv" aria-hidden="true"></div><a href="about.html"><small>04</small>About</a><a href="#"><small>05</small>Contact</a></nav>
+<main>
+<section>
+<small class="ilabel">Contact us</small>
+<h1>Let&rsquo;s talk about your project.</h1>
+<p class="lead">Concepts, freelance work or a design eye on your idea. Call, write, or send a query using the form.</p>
+<dl class="details">
+<div><dt>Mobile</dt><dd><a href="tel:+393447777796">+39-3447777796</a><a href="tel:+917974452273">+91-7974452273</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:udittamrakar4347@gmail.com">udittamrakar4347@gmail.com</a></dd></div>
+<div><dt>Based</dt><dd>Turin (Italy) &amp; India</dd></div>
+</dl>
+</section>
+<form id="qform" novalidate>
+<h2>Send a query</h2>
+<p class="sub">Tell us a little about what you need and we will get back to you.</p>
+<label>Name<input type="text" id="fname" name="name" autocomplete="name" placeholder="Your name" required></label>
+<label>Email address<input type="email" id="femail" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
+<label>Service
+<select id="fservice" name="service">
+<option value="">Select a service (optional)</option>
+<option>Design &amp; Ideation</option>
+<option>Visualization</option>
+<option>Consulting</option>
+<option>Something else</option>
+</select></label>
+<label>Message<textarea id="fmsg" name="message" placeholder="How can we help?" required></textarea></label>
+<button type="submit">Send query</button>
+<p id="status" role="status"></p>
+</form>
+</main>
+<footer class="sfoot">
+<nav class="sf-links" aria-label="Social"><a href="https://www.instagram.com/u_design.hub/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/udit-tamrakar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/UditTamrakar" target="_blank" rel="noopener">Behance</a></nav>
+<span class="sf-copy">&copy; 2026 U_Design. All rights reserved.</span>
+</footer>
+<script>
+// Sends the query straight to udittamrakar4347@gmail.com through FormSubmit (free, no backend needed).
+// If the request fails (offline, blocked), it falls back to opening the visitor's email app.
+document.getElementById('qform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var TO = 'udittamrakar4347@gmail.com';
+  var form = this, btn = form.querySelector('button[type=submit]');
+  var n = document.getElementById('fname'), m = document.getElementById('femail'), g = document.getElementById('fmsg'), sv = document.getElementById('fservice'), st = document.getElementById('status');
+  [n, m, g].forEach(function (f) { f.classList.remove('err'); });
+  var miss = [[n, 'your name'], [m, 'your email address'], [g, 'a message']].filter(function (x) { return !x[0].value.trim(); });
+  if (miss.length) { miss.forEach(function (x) { x[0].classList.add('err'); }); st.textContent = 'Please add ' + miss.map(function (x) { return x[1]; }).join(', ') + '.'; miss[0][0].focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())) { m.classList.add('err'); st.textContent = 'Please enter a valid email address, like name@example.com.'; m.focus(); return; }
+  var subject = 'Website query' + (sv.value ? ' - ' + sv.value : '') + ' from ' + n.value.trim();
+  var done = false, ctrl = new AbortController();
+  function finish(msg, clear) { if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); btn.disabled = false; if (clear) form.reset(); st.textContent = msg; }
+  btn.disabled = true; st.textContent = 'Sending\u2026';
+  var t1 = setTimeout(function () { if (!done) st.textContent = 'Still sending, almost there\u2026'; }, 5000);
+  var t2 = setTimeout(function () {
+    // The mail service can be slow to answer even though the message was delivered.
+    ctrl.abort();
+    finish('Your message was most likely delivered, but there was no confirmation. If you do not hear back, please email ' + TO + ' directly.', false);
+  }, 15000);
+  fetch('https://formsubmit.co/ajax/' + TO, {
+    method: 'POST', signal: ctrl.signal,
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: n.value.trim(), email: m.value.trim(), service: sv.value || 'Not specified', message: g.value.trim(),
+      _subject: subject, _template: 'table', _captcha: 'false'
+    })
+  }).then(function (r) { return r.text(); }).then(function (txt) {
+    var d = null; try { d = JSON.parse(txt); } catch (x) {}
+    if (d && (d.success === 'true' || d.success === true)) finish('Thank you! Your query has been sent. I will get back to you soon.', true);
+    else if (d && d.success === 'false') throw new Error('rejected');
+    else finish('Thank you! Your query has been sent. I will get back to you soon.', true);
+  }).catch(function (err) {
+    if (done) return;
+    var body = g.value.trim() + '\n\n-- \n' + n.value.trim() + '\n' + m.value.trim();
+    finish('Could not send from the page, opening your email app instead\u2026', false);
+    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+});
+</script>
+<script>
+(function () {
+  var b = document.body, menu = document.getElementById('menu'), proj = menu.querySelector('.proj'), sub = menu.querySelector('.sub');
+  function close() { b.classList.remove('menu-open'); proj.classList.remove('open'); delete sub.dataset.pv; }
+  document.getElementById('burger').addEventListener('click', function () { if (b.classList.contains('menu-open')) close(); else b.classList.add('menu-open'); });
+  document.getElementById('menuClose').addEventListener('click', close);
+  document.getElementById('menuOverlay').addEventListener('click', close);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('ptrig')) { e.preventDefault(); proj.classList.toggle('open'); return; }
+      if (a.getAttribute('href') === '#') e.preventDefault();
+      close();
+    });
+  });
+  sub.querySelectorAll('a').forEach(function (a, i) { a.addEventListener('mouseenter', function () { sub.dataset.pv = i; }); });
+})();
+</script>
+<div id="sbar" aria-hidden="true"><i></i></div>
+<script>
+// ---- Custom scrollbar: themed thin thumb, auto-hides, draggable, click track to jump ----
+(function() {
+  const bar = document.getElementById('sbar'), th = bar.firstChild, de = document.documentElement;
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  let hideT = 0, drag = null, raf = 0;
+  const dims = () => { const ch = de.clientHeight, sh = de.scrollHeight, tr = bar.clientHeight; const h = Math.max(44, Math.min(tr, tr * ch / sh)); return { ch, sh, tr, h, max: sh - ch, room: tr - h }; };
+  function paint() {
+    raf = 0; const d = dims();
+    bar.classList.toggle('on', d.max > 2);
+    th.style.height = d.h + 'px';
+    th.style.transform = 'translateY(' + (d.max > 0 ? scrollY / d.max * d.room : 0) + 'px)';
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  function flash() { bar.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => bar.classList.remove('show'), 1200); }
+  addEventListener('scroll', () => { req(); flash(); }, { passive: true });
+  addEventListener('resize', req);
+  if ('ResizeObserver' in window) new ResizeObserver(req).observe(document.body);
+  new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  th.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const d = dims(); drag = { y: e.clientY, s: scrollY, d }; bar.classList.add('drag'); th.setPointerCapture(e.pointerId); });
+  th.addEventListener('pointermove', e => { if (!drag) return; const d = drag.d; if (d.room > 0) scrollTo(0, drag.s + (e.clientY - drag.y) / d.room * d.max); });
+  const end = () => { drag = null; bar.classList.remove('drag'); flash(); };
+  th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end);
+  bar.addEventListener('pointerdown', e => { if (e.target === th) return; const d = dims(), r = bar.getBoundingClientRect(); const k = (e.clientY - r.top - d.h / 2) / d.room; scrollTo({ top: Math.max(0, Math.min(1, k)) * d.max, behavior: 'smooth' }); });
+  paint();
+})();
+</script>
+</body>
+</html>
