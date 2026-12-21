@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UDesigns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&display=swap">
+<style>
+body{margin:0;background:#1e1f21;color:#fff;font-family:'Manrope',sans-serif;overflow:hidden}
+#intro{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgb(30,30,33);display:flex;align-items:center;justify-content:center;z-index:99;clip-path:inset(0 0 0 0);will-change:clip-path,opacity;transition:opacity .8s ease}
+#intro.hide{clip-path:inset(0 0 calc(100% - 56px) 0);pointer-events:none;opacity:0;transition:clip-path .9s cubic-bezier(.65,0,.35,1),opacity .01s linear .95s}
+#intro svg{width:min(80vw,900px);height:auto;overflow:visible;filter:none}
+.cls-1{fill:url(#metal)}
+.bar{opacity:1;filter:brightness(.5);animation-duration:1s;animation-iteration-count:2;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.cls-2{fill:url(#gO);animation-name:pulseO;animation-delay:0s}
+.cls-3{fill:url(#gW);animation-name:pulseW;animation-delay:.18s}
+.cls-4{fill:url(#gG);animation-name:pulseG;animation-delay:.36s}
+@keyframes pulseO{0%,40%,100%{filter:brightness(.5) drop-shadow(0 0 0 #ff9933)}20%{filter:brightness(1.4) saturate(1.2) drop-shadow(0 0 40px #ff9933)}}
+@keyframes pulseW{0%,40%,100%{filter:brightness(.5) drop-shadow(0 0 0 #ffffff)}20%{filter:brightness(1.4) drop-shadow(0 0 40px #ffffff)}}
+@keyframes pulseG{0%,40%,100%{filter:brightness(.5) drop-shadow(0 0 0 #1b9a47)}20%{filter:brightness(1.4) saturate(1.2) drop-shadow(0 0 40px #1b9a47)}}
+/* Low-end devices: GPU-only opacity pulse instead of 40px drop-shadow */
+body.low-perf .bar{filter:none;opacity:.45;animation-name:pulseLite;will-change:opacity}
+@keyframes pulseLite{0%,40%,100%{opacity:.45}20%{opacity:1}}
+/* low-perf intro: bars stay fully OPAQUE (dark when 'off', bright when lit) with solid colours; glow = blurred copy behind, pulsing in the same pattern */
+body.low-perf #intro .cls-2,body.low-perf #fly .cls-2{fill:#ff9933;--g:#ff9933}
+body.low-perf #intro .cls-3,body.low-perf #fly .cls-3{fill:#fff;--g:#ffffff}
+body.low-perf #intro .cls-4,body.low-perf #fly .cls-4{fill:#1b9a47;--g:#1b9a47}
+body.low-perf #intro .bar{opacity:1;filter:brightness(.5);animation-name:barLite;animation-duration:1s;animation-iteration-count:2;animation-timing-function:ease-in-out;animation-fill-mode:both;will-change:auto}
+body.low-perf #intro .bar-glow{stroke:var(--g);stroke-width:70;stroke-linejoin:round;pointer-events:none;opacity:0;filter:blur(80px);animation:glowLite 1s ease-in-out 2 both}
+body.low-perf #intro .cls-3.bar-glow{animation-delay:.18s}
+body.low-perf #intro .cls-4.bar-glow{animation-delay:.36s}
+body.low-perf #fly .bar{filter:brightness(.5)!important;opacity:1!important}
+@keyframes barLite{0%,40%,100%{filter:brightness(.5)}20%{filter:brightness(1.3)}}
+@keyframes glowLite{0%,40%,100%{opacity:0}20%{opacity:1}}
+#fly .bar{animation:none!important;filter:brightness(.5)!important;opacity:1!important}
+#fly .wht .cls-1,#fly .wht .cls-3{fill:#fff!important}
+#fly .wht .cls-2{fill:#ff9933!important}
+#fly .wht .cls-4{fill:#1b9a47!important}
+#fly .wht .bar{filter:none!important}
+#hdr .logo .bar{animation:none!important;filter:none!important;opacity:1!important}
+#hdr{position:fixed;top:0;left:0;right:0;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3vw,40px);z-index:10;background:transparent!important;border-bottom:0!important;transition:background .8s ease,border-color .8s ease}
+#hdr::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:-1;background:rgb(30,30,33);border-bottom:1px solid rgba(255,255,255,.14);transform:none;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+body.ready #hdr::before{transform:scale(1)}
+#studio{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;display:block;transform:scale(2.4);will-change:transform;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+body.ready #studio{transform:scale(1)}
+#cap,#fade{transform:scale(1.6);transform-origin:50% 100%;transition:opacity 1s ease,transform 1.4s cubic-bezier(.65,0,.35,1)}
+body.ready #cap,body.ready #fade{transform:scale(1)}
+.ui{opacity:0;transition:opacity 1s ease}
+body.ready .ui{opacity:1}
+#logoSlot{display:flex;align-items:center;justify-content:center;position:relative;--lw:clamp(150px,16vw,220px)}
+#hdrSep,#hdrName{position:absolute;top:50%;white-space:nowrap;font:500 20px/1 'Manrope',sans-serif;letter-spacing:1.2px;color:#fff;opacity:0;pointer-events:none}
+#hdrSep{left:50%;transform:translate(-50%,-50%);transition:opacity .4s ease .75s}
+#hdrName{font-weight:800;left:calc(50% + 16px);transform:translate(-14px,-50%);clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) .7s,opacity .8s ease .7s,transform 1s cubic-bezier(.65,0,.35,1) .7s}
+#logoSlot.split #hdrSep{opacity:.55}
+#logoSlot.split #hdrName{opacity:1;clip-path:inset(0 0 0 0);transform:translate(0,-50%)}
+@media(min-width:561px){#logoSlot.split .logo{transform:translateX(calc(var(--lw)/-2 - 16px))}}
+@media(max-width:560px){#hdrSep,#hdrName{display:none}}
+#hdr .logo{display:block;position:relative;top:2px;width:clamp(150px,16vw,220px);height:auto;overflow:visible}
+#hdr .cls-1{fill:#fff!important}
+#hdr .cls-2{fill:#ff9933!important}
+#hdr .cls-3{fill:#fff!important}
+#hdr .cls-4{fill:#1b9a47!important}
+#hdr .bar{animation:none!important;filter:brightness(1.1)!important;opacity:1!important}
+#hdr .right{justify-self:end}
+.glass{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 30px rgba(0,0,0,.18);color:#fff;border-radius:999px;font:500 15px/1 'Manrope',sans-serif;letter-spacing:.2px;padding:14px 26px;cursor:pointer;transition:transform .2s,background .2s}
+body.low-perf .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.2)}
+.glass:hover{background:rgba(255,255,255,.26);transform:scale(1.04)}
+.glass:active{transform:scale(.97)}
+#hdr .glass{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0;border-radius:0;padding:10px 0;font-weight:400;font-size:14px;letter-spacing:1.2px;opacity:0;transition:opacity .6s ease 1.5s,transform .2s,background .2s}
+body.ready #hdr .glass{opacity:1}
+#hdr .glass:hover,#hdr .glass:active{background:none;transform:none}
+body.ready #hdr .glass:hover{opacity:.6}
+#hdr #burger{width:32px;height:32px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+#hdr #burger span{display:block;width:24px;height:1px;background:#fff;border-radius:0;transition:transform .3s,opacity .3s}
+body.menu-open #burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open #burger span:nth-child(2){opacity:0}
+body.menu-open #burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#menuOverlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:50;background:rgba(0,0,0,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+body.low-perf #menuOverlay{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.45)}
+body.menu-open #menuOverlay{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease,visibility 0s}
+#menu{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(440px,86vw);z-index:60;box-sizing:border-box;background:var(--theme,#e8630a);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6vh,26px);padding:0 clamp(28px,5vw,56px);transform:translateX(100%);pointer-events:none;box-shadow:-20px 0 60px rgba(0,0,0,.25);transition:transform .55s cubic-bezier(.77,0,.18,1),background .8s ease;will-change:transform}
+body.menu-open #menu{transform:translateX(0);pointer-events:auto}
+#menu a{color:var(--ink,#fff);text-decoration:none;font:600 clamp(24px,3.2vw,38px)/1.35 'Manrope',sans-serif;letter-spacing:-.3px;opacity:0;transform:translateX(30px);display:flex;gap:16px;align-items:baseline;transition:opacity .4s ease,transform .4s ease}
+body.menu-open #menu a{opacity:.9;transform:none}
+body.menu-open #menu .ptrig{transition-delay:.20s}
+body.menu-open #menu>a:nth-of-type(1){transition-delay:.26s}
+body.menu-open #menu>a:nth-of-type(2){transition-delay:.32s}
+body.menu-open #menu>a:nth-of-type(3){transition-delay:.38s}
+body.menu-open #menu>a:nth-of-type(4){transition-delay:.44s}
+body.menu-open #menu a:hover{opacity:1;transform:translateX(8px);transition-delay:0s}
+#menu a small{font-size:13px;opacity:.55;font-weight:500;letter-spacing:1px}
+#menu .proj{margin:0 calc(-1*clamp(28px,5vw,56px));padding:0 clamp(28px,5vw,56px)}
+#menu .ptrig{position:relative}
+#menu .chev{position:absolute;left:-24px;top:50%;width:11px;height:18px;margin-top:-9px;stroke:var(--ink,#fff);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s}
+#menu .proj:hover .chev,#menu .proj.open .chev{opacity:1;transform:none}
+#menu .sub{position:absolute;top:0;bottom:0;right:100%;width:min(400px,70vw);box-sizing:border-box;background:var(--theme-dark,#ba4f08);display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4vh,40px);padding:0 36px;box-shadow:-20px 0 60px rgba(0,0,0,.2);opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.77,0,.18,1),background .8s ease}
+#menu .proj:hover .sub,#menu .proj.open .sub{opacity:1;transform:none;pointer-events:auto}
+#menu .sub a{font:500 clamp(16px,1.5vw,20px)/1.3 'Manrope',sans-serif;letter-spacing:0}
+#menu .pv{display:none}
+@media(min-width:1100px) and (hover:hover){
+#menu .pv{display:block;position:absolute;top:0;bottom:0;right:100%;width:calc(100vw - 840px);background:#0a0b0d center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .4s ease}
+#menu .pv{overflow:hidden}
+#menu .pv::before,#menu .pv::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--img) center/cover no-repeat}
+#menu .pv::before{background-size:100% 100%;filter:blur(24px);transform:scale(1.12)}
+#menu .pv::after{top:50%;left:50%;right:auto;bottom:auto;width:min(calc(77.5% / var(--c,.47)),calc(100vh*1.7));aspect-ratio:5/3;transform:translate(calc(-100% * var(--cx,.46)),-50%);background-size:cover;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
+#menu .pv0{--img:url(images/virasat-menu.webp);--c:0.534;--cx:0.457;background:#0a0b0d}
+#menu .pv1{--img:url(images/gtv-menu.webp);--c:0.465;--cx:0.455;background:#0a0b0d}
+#menu .pv2{--img:url(images/nismo-menu.webp);--c:0.481;--cx:0.446;background:#0a0b0d}
+#menu .pv3{--img:url(images/scorpio-menu.webp);--c:.449;--cx:.445;background:#0a0b0d}
+#menu .pv6{--img:url(images/stratosphere-menu.webp);--c:.453;--cx:.447;background:#0a0b0d}
+#menu .pv4{--img:url(images/getaway-menu.webp);--c:0.511;--cx:0.464;background:#0a0b0d}
+#menu .pv5{--img:url(images/celeste-menu.webp);--c:0.461;--cx:0.457;background:#0a0b0d}
+#menu .sub[data-pv="0"]>.pv0{opacity:1}
+#menu .sub[data-pv="1"]>.pv1{opacity:1}
+#menu .sub[data-pv="2"]>.pv2{opacity:1}
+#menu .sub[data-pv="3"]>.pv3{opacity:1}
+#menu .sub[data-pv="4"]>.pv4{opacity:1}
+#menu .sub[data-pv="5"]>.pv5{opacity:1}
+#menu .sub[data-pv="6"]>.pv6{opacity:1}
+}
+@media(max-width:700px){#menu .sub{position:static;width:auto;background:none;box-shadow:none;padding:0 0 0 8px;transform:none;max-height:0;overflow:hidden;gap:22px;transition:max-height .4s ease,opacity .3s ease}#menu .proj:hover .sub,#menu .proj.open .sub{max-height:420px;padding-top:12px}}
+#menu .dpv{display:none}
+@media(min-width:900px) and (hover:hover){#menu .dpv{display:block;position:absolute;top:0;bottom:0;right:100%;width:calc(100vw - 440px);background:#0a0b0d url(images/menu.webp) center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .4s ease}body.menu-open #menu a.drive:hover~.dpv,body.menu-open #menu a.drive:focus-visible~.dpv{opacity:1}}
+#menuClose{position:absolute;top:8px;right:clamp(16px,3vw,40px);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
+#menuClose svg{width:16px;height:16px;stroke:var(--ink,#fff);stroke-width:2.5;stroke-linecap:round;fill:none}
+#fade{position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:5;pointer-events:none;--c:var(--fadec,#59301a);background:linear-gradient(to top,var(--c) 0%,var(--fadec65,rgba(89,48,26,.65)) 45%,var(--fadec0,rgba(89,48,26,0)) 100%);transition:background .8s ease}
+#cap{position:fixed;left:0;right:0;bottom:6vh;text-align:center;z-index:10;color:#fff;font-family:'Manrope',sans-serif}
+#cap small{display:block;letter-spacing:3px;text-transform:uppercase;opacity:.8;font-size:12px;transition:opacity .35s ease}
+#cap h2{margin:6px 0 18px;font-size:clamp(26px,4vw,44px);font-weight:600;transition:opacity .35s ease}
+#cap small.collab{margin:-12px 0 18px;padding:0 16px}
+#cap small.collab:empty{display:none}
+/* View project sits on the right; the centre holds the carousel indicator (swap the circles for logos later) */
+#cap>.glass{position:absolute;right:clamp(16px,3vw,40px);bottom:0}
+#dots{display:flex;justify-content:center;align-items:center;gap:14px;height:45px;transition:opacity .4s ease}
+/* carousel indicator: a sliding row of dots, the current dash always sits in the centre */
+#dots .trk{display:flex;align-items:center;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+#dots i{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:12px}
+/* dashes, evenly spaced: the active one is longer and solid, the rest fade out with distance */
+#dots .ic{flex:none;display:block;width:8px;height:3px;border-radius:3px;color:var(--ink,#fff);background:currentColor;opacity:var(--o,.3);transition:width .6s cubic-bezier(.65,0,.35,1),opacity .6s ease,color .8s ease}
+#dots i.on .ic{width:28px;opacity:1}
+#dots .ic img{display:block;width:100%;height:100%;object-fit:contain}
+body.info-open #dots{opacity:0;pointer-events:none}
+@media(max-width:700px){#cap>.glass{position:static;display:block;margin:6px auto 0}#dots{height:32px}}
+.nav{-webkit-backdrop-filter:none;backdrop-filter:none;position:fixed;top:calc(50% - 24px);width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none;color:var(--ink,#fff);border-color:var(--ink50,rgba(255,255,255,.5));background:var(--ink10,rgba(255,255,255,.1));transition:opacity 1s ease,transform .2s,background .2s,border-color .4s}
+body.ready .nav{pointer-events:auto}
+.nav svg{width:12px;height:20px;stroke:var(--ink,#fff);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+#prev{left:clamp(12px,3vw,40px)}
+#next{right:clamp(12px,3vw,40px)}
+
+#fb{position:fixed;left:0;right:0;top:56px;bottom:26vh;display:none;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+body.nogl #fb{display:flex}
+body.nogl #studio{display:none}
+body.nogl{background:var(--theme,#e8630a)}
+#fb svg{width:min(88vw,720px);height:auto;overflow:visible;transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .5s}
+#fb svg.out{transform:translateX(-120vw)}
+#fb svg.pre{transform:translateX(120vw);transition:none}
+#dbg{position:fixed;left:6px;bottom:6px;z-index:999;max-width:92vw;margin:0;padding:6px 8px;font:11px/1.35 monospace;color:#9f9;background:rgba(0,0,0,.75);white-space:pre-wrap;pointer-events:none}
+
+#info{display:none;position:relative;z-index:8;color:var(--ink,#fff);font-family:'Manrope',sans-serif}
+#info::before{content:'';display:block;height:100vh;height:100svh}
+body.info-open{overflow-y:auto;overflow-x:hidden}
+body.info-open #info{display:block}
+body.info-open .nav{position:absolute;top:calc(50vh - 24px);top:calc(50svh - 24px)}
+body.info-scrolled #cap{opacity:0;pointer-events:none}
+.iwrap{padding:12vh clamp(22px,6vw,96px) 6vh;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,var(--theme-dark,#ba4f08) 30vh)}
+.ilabel{display:block;letter-spacing:3px;text-transform:uppercase;font-size:12px;opacity:.7}
+.ititle{margin:10px 0 14px;font:600 clamp(40px,8vw,112px)/1 'Manrope',sans-serif;letter-spacing:-.02em}
+.itag{max-width:640px;font-size:clamp(17px,1.8vw,24px);line-height:1.45;opacity:.85;margin:0 0 6vh}
+.itag.has-note{margin-bottom:14px}
+.inote{margin:0 0 6vh}
+.imeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px 28px;margin:0 0 12vh;padding:24px 0;border-top:1px solid var(--ink50,rgba(255,255,255,.5));border-bottom:1px solid var(--ink50,rgba(255,255,255,.5))}
+@media(min-width:900px){.imeta{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+.imeta dt{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.imeta dd{margin:0;font-size:16px;font-weight:500}
+.isec{display:grid;grid-template-columns:1fr;gap:28px;margin-bottom:14vh;align-items:center}
+@media(min-width:900px){.isec{grid-template-columns:5fr 7fr;gap:5vw}.isec.flip{grid-template-columns:7fr 5fr}.isec.flip .itx{order:2}}
+.itx small{font-size:13px;letter-spacing:2px;opacity:.6}
+.itx h3{margin:8px 0 14px;font:600 clamp(26px,3.2vw,44px)/1.1 'Manrope',sans-serif}
+.itx p{margin:0;font-size:clamp(16px,1.25vw,18px);line-height:1.65;opacity:.88;max-width:520px}
+.ifig{margin:0;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.25);aspect-ratio:16/10}
+.ifig img,.ifig video{display:block;width:100%;height:100%;object-fit:cover}
+.ifig.ph{display:flex;align-items:center;justify-content:center;min-height:240px;font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.55;border:1px dashed var(--ink50,rgba(255,255,255,.5))}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.iback{display:block;margin:0 auto;color:var(--ink,#fff)}
+#scrollHint{position:fixed;left:50%;bottom:1.4vh;transform:translateX(-50%);z-index:11;font:500 11px/1 'Manrope',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s ease;text-align:center}
+#scrollHint svg{display:block;width:14px;height:8px;margin:6px auto 0;stroke:#fff;stroke-width:2;fill:none;animation:hint 1.4s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+body.info-open:not(.info-scrolled) #scrollHint{opacity:.85}
+#infoBack{position:fixed;top:68px;left:0;right:0;margin:0 auto;width:max-content;z-index:11;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .4s ease,transform .2s}
+body.info-scrolled #infoBack{opacity:1;pointer-events:auto}
+/* ===== HOME: scrollable sections (Who are we / Projects / Services) ===== */
+body.ready{overflow-y:auto;overflow-x:hidden}
+body.menu-open{overflow:hidden!important}
+#home{display:block;position:relative;z-index:8;color:var(--ink,#fff);font-family:'Manrope',sans-serif}
+#home::before{content:'';display:block;height:100vh;height:100svh}
+body.info-open #home{display:none}
+body.home-scrolled:not(.info-open) #cap,body.home-scrolled:not(.info-open) .nav{pointer-events:none}
+/* #fade stays put (it sits under the sections, which slide over it); caption + arrows fade out in step with the scroll */
+body.hp-on:not(.info-open) #cap,body.hp-on:not(.info-open) .nav{opacity:var(--hp,1)}
+body.hp-on:not(.info-open) #cap{transition:opacity .12s linear,transform 1.4s cubic-bezier(.65,0,.35,1)}
+body.hp-on:not(.info-open) .nav{transition:opacity .12s linear,transform .2s,background .2s,border-color .4s}
+body.ready:not(.info-open):not(.home-scrolled):not(.menu-open) #scrollHint{opacity:.85}
+.hwrap{padding:0 clamp(22px,6vw,96px) 6vh;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,var(--theme-dark,#ba4f08) 30vh);transition:background .8s ease}
+.hsec{padding:12vh 0 4vh;max-width:1400px;margin:0 auto}
+.hbig{margin:10px 0 22px;font:600 clamp(36px,6.4vw,92px)/1.02 'Manrope',sans-serif;letter-spacing:-.025em;max-width:15ch}
+.hmid{margin:10px 0 0;font:600 clamp(30px,4.4vw,60px)/1.05 'Manrope',sans-serif;letter-spacing:-.02em}
+.hlead{max-width:640px;margin:0 0 7vh;font-size:clamp(17px,1.8vw,24px);line-height:1.5;opacity:.85}
+.hhead{margin-bottom:5vh}
+#home .imeta{margin:0;border-bottom:0;padding-bottom:24px}
+#home .abk{display:grid;grid-template-columns:1fr;gap:40px;margin:0;padding:28px 0 14px;border-top:1px solid var(--ink50,rgba(255,255,255,.5));border-bottom:1px solid var(--ink50,rgba(255,255,255,.5))}
+@media(min-width:900px){#home .abk{grid-template-columns:1fr 1fr;gap:28px 60px}}
+.abk h3{margin:0 0 18px;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;opacity:.6}
+.abk .aitem{display:grid;grid-template-columns:118px 1fr;gap:0 18px;margin:0 0 22px;align-items:baseline}
+.abk .aexp .aitem{grid-template-columns:150px 1fr}
+.abk .aitem .ayr{font-size:13px;letter-spacing:1px;opacity:.55;white-space:nowrap}
+.abk .atx b{display:block;font-size:clamp(17px,1.6vw,20px);font-weight:700;line-height:1.35}
+.abk .atx span{display:block;margin-top:4px;font-size:16px;font-weight:400;opacity:.85}
+@media(max-width:480px){.abk .aitem,.abk .aexp .aitem{grid-template-columns:104px 1fr;gap:0 10px}.abk .aitem .ayr{white-space:normal;letter-spacing:.5px}}
+/* project cards: hover one, blur the other two */
+.allwrap{display:flex;justify-content:center;margin-top:36px}
+.allbtn.glass,#infoBack.glass{color:var(--ink,#fff);border-color:var(--ink50,rgba(255,255,255,.5))}
+.allbtn{display:inline-flex;gap:10px;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:1.2px}
+#home,.pwrap{overflow-anchor:none}
+button.allbtn,a.allbtn{font:inherit;font-size:14px;letter-spacing:1.2px;cursor:pointer;white-space:nowrap}
+.allsplit{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;min-height:52px}
+.allsplit #allBtn{position:absolute;left:50%;top:50%;margin:0;opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .45s ease .45s,transform .6s cubic-bezier(.65,0,.35,1) .4s}
+.allsplit.split #allBtn{opacity:0;transform:translate(-50%,-50%) scale(.82);pointer-events:none;transition:opacity .4s ease,transform .7s cubic-bezier(.65,0,.35,1)}
+.allsplit .bud{opacity:0;transform:translateX(var(--tx,0px)) scale(.8);pointer-events:none;transition:transform .95s cubic-bezier(.65,0,.35,1),opacity .45s ease .35s}
+.allsplit.split .bud{opacity:1;transform:none;pointer-events:auto;transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+.allsplit .ico{display:inline-flex;align-items:center;font-style:normal;font-weight:800;font-size:15px;letter-spacing:0}
+.pwrap{height:0;overflow:hidden;visibility:hidden}
+.pwrap.open{visibility:visible}
+.pwrap.done{overflow:visible}
+.pwrap.rise .pcard{animation:cardIn .95s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*130ms + 200ms) backwards}
+.pwrap.lift .pcard{animation:cardUp .6s cubic-bezier(.5,0,.75,0) calc((2 - var(--i,0))*70ms) forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(64px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cardUp{to{opacity:0;transform:translateY(-56px) scale(.96)}}
+@media(max-width:480px){.allsplit .allbtn{font-size:13px;padding:12px 20px}}
+@media(prefers-reduced-motion:reduce){.allsplit .allbtn,.allsplit .bud{transition:none!important}.pwrap .pcard{animation:none!important}}
+.pgrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pcard{display:block;padding:10px;color:inherit;text-decoration:none;outline:0;transition:filter .45s ease,opacity .45s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.pimg{aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative;background-color:rgba(0,0,0,.3);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:18px;box-sizing:border-box}
+.pimg.ph{background-image:linear-gradient(160deg,rgba(0,0,0,.05),rgba(0,0,0,.5)),radial-gradient(circle at 30% 20%,var(--a,#888),transparent 65%);border:1px dashed var(--ink50,rgba(255,255,255,.5))}
+.pimg.ph span{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.6}
+.pmeta{padding:16px 4px 0}
+.pmeta small{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.65}
+.pmeta h3{margin:6px 0 8px;font:600 clamp(22px,2.2vw,30px)/1.15 'Manrope',sans-serif}
+.pmeta p{margin:0;font-size:15px;line-height:1.55;opacity:.8;max-width:34ch}
+.pmeta em{font-style:normal;font-size:14px;font-weight:500;letter-spacing:.4px;display:inline-flex;gap:8px;align-items:center;transition:gap .3s ease}
+.pcard:hover .pmeta em,.pcard:focus-visible .pmeta em{gap:14px}
+.pcard:focus-visible .pimg{box-shadow:0 0 0 2px var(--ink,#fff)}
+@media(hover:hover){
+.pgrid:hover .pcard:not(:hover){filter:blur(7px);opacity:.5;transform:scale(.97)}
+.pgrid .pcard:hover{transform:translateY(-8px) scale(1.02)}
+}
+.pgrid:focus-within .pcard:not(:focus-within){filter:blur(7px);opacity:.5;transform:scale(.97)}
+/* service cards */
+.sgrid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.sgrid{grid-template-columns:repeat(3,1fr);gap:24px}}
+.scard{display:flex;flex-direction:column;min-height:340px;box-sizing:border-box;padding:clamp(24px,3vw,36px);border:1px solid var(--ink50,rgba(255,255,255,.5));border-radius:20px;background:var(--ink10,rgba(255,255,255,.1));transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s ease}
+.scard:hover{transform:translateY(-6px);background:var(--ink10,rgba(255,255,255,.14))}
+a.scard{color:inherit;text-decoration:none}
+.scard .n{font-size:13px;letter-spacing:2px;opacity:.6}
+.scard h3{margin:auto 0 12px;padding-top:40px;font:600 clamp(24px,2.4vw,34px)/1.1 'Manrope',sans-serif}
+.scard p{margin:0 0 20px;font-size:16px;line-height:1.6;opacity:.85}
+.scard ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.scard li{font-size:12px;letter-spacing:1px;padding:7px 12px;border:1px solid var(--ink50,rgba(255,255,255,.5));border-radius:999px;opacity:.85}
+.hfoot{display:flex;flex-direction:column;align-items:center;gap:22px;padding:12vh 0 4vh;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+.hfoot span{opacity:.6}
+/* ===== custom scrollbar (desktop / mouse only) ===== */
+#sbar{display:none}
+@media(hover:hover) and (pointer:fine){
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+#sbar{display:block;position:fixed;right:0;top:68px;bottom:14px;width:22px;z-index:12;opacity:0;pointer-events:none;transition:opacity .4s ease}
+body.ready #sbar.on{pointer-events:auto}
+#sbar.show,#sbar.drag,#sbar:hover{opacity:1}
+body.menu-open #sbar{opacity:0!important;pointer-events:none!important}
+#sbar i{position:absolute;right:7px;top:0;width:4px;height:60px;border-radius:99px;background:var(--ink,#fff);opacity:.55;cursor:grab;transition:width .2s ease,right .2s ease,opacity .2s ease,background .8s ease;will-change:transform}
+#sbar:hover i,#sbar.drag i{width:8px;right:5px;opacity:.9}
+#sbar.drag i{cursor:grabbing}
+}
+/* ===== site footer ===== */
+.sfoot{width:80vw;margin:0 0 0 calc(50% - 40vw);padding:26px 0 8px;border-top:1px solid var(--ink50,rgba(255,255,255,.5));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;font:400 14px/1 'Manrope',sans-serif;letter-spacing:1.2px}
+.sfoot a{color:var(--ink,#fff);text-decoration:none;transition:opacity .2s,transform .45s cubic-bezier(.22,1,.36,1),background .3s ease}
+.sf-links{display:flex;gap:24px;justify-self:start}
+.sf-links a:hover{opacity:.6}
+.sf-copy{opacity:.7;text-align:center}
+.sf-copy{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.sf-logo{flex:none;display:block;width:30px;height:22px;background:currentColor;-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAmCAYAAABpuqMCAAADLElEQVR42s2ZTYhOYRTHf3MxmvExje+woKjBaGowhIWwEDJRsrHwURKSlRKFUsQO2ZAUWUiMBRZjY0VINCnfQxPNEN7BYDD+FvPcuk3vfe957rzzvnPqLt465//c33uee849zy2RNBV4Qf5sFLDDw/8f0AlkgA/AW+AV0O67cImkVmAVcC9PMDXAo15qvHMat4EbwBNTlLqtS9IUSeThqlL+rVFSfdLaAfAFCIAHwFT6py0FGoBGYFqcU+AugArgfj8GCqGeAOvjYKIWAk3px0AlwHlgexJMCPSgnwMBnHSFKydMFCjNlhtcQKBrwMhoac64m89m7cBs4KXHAiOAx8DEBL+XwDmgDBjj/rg6oNwT6DqwMizNmYSymJE0w7M8j5XUkqB7NUvcaEnbJbV5lu4aSSYYSXqWot8kATXmiK2UdMcD5mLYZyxWnmI/t7kt2pIi9guwAGg1+q8Byqww31M+oG3ALOBNith/wCaPorM4KEDF+egy9DpF7E2PuPlBgUroJ5eh6Nu5jLGXjX51QQF7QsZl6Kn73WWMu2v0m1dIGICvwBzgGzDXGNNs9BtQaJiwmNQBl4xvC5+Nun+LAYPbaltdxUqyn8Bvi2jg3kKLZX8s86O1WATGf0dFBC4FBllhOo1+xbIK4/oDA2N3LysizESjnwLX0CzHR0OLBFNj7UcB8N74ojmhSDArjH73A4/Bq9rotxrYmyeQccAin8w0GZ3XGv3WAYeAzXmAOWX06wJuIWmyxxA0IWEgGyGpI+K/pReHiVs87qshnDRxk6TFnksaH7P4OElNWWK2pQDZ5zk2L5REiSSA/cABY0o7gDN0n01/dX1gjhukhsXE7ARO5NCsctVyEbARmO6xFR+68YLovN7XtitHJvb0QndmqBMVPF0AoMOSBsYAHU+hdzCqERUbIulXH8P8lFSaI0NHPLQu9YzvKbakj2GqDQ+/BehCtthsYhv6CGSZRzXLBbQ7Li5ObHmKU8U4a5Y0P0V57gl0JSmzucSGSzomqT0lxCdJhxKekaTrqKSzkmot/mGfyWWVQL370FMLTIoZCX64w76H7gtXg+tDBbP/H/v2Asotgd8AAAAASUVORK5CYII=) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAmCAYAAABpuqMCAAADLElEQVR42s2ZTYhOYRTHf3MxmvExje+woKjBaGowhIWwEDJRsrHwURKSlRKFUsQO2ZAUWUiMBRZjY0VINCnfQxPNEN7BYDD+FvPcuk3vfe957rzzvnPqLt465//c33uee849zy2RNBV4Qf5sFLDDw/8f0AlkgA/AW+AV0O67cImkVmAVcC9PMDXAo15qvHMat4EbwBNTlLqtS9IUSeThqlL+rVFSfdLaAfAFCIAHwFT6py0FGoBGYFqcU+AugArgfj8GCqGeAOvjYKIWAk3px0AlwHlgexJMCPSgnwMBnHSFKydMFCjNlhtcQKBrwMhoac64m89m7cBs4KXHAiOAx8DEBL+XwDmgDBjj/rg6oNwT6DqwMizNmYSymJE0w7M8j5XUkqB7NUvcaEnbJbV5lu4aSSYYSXqWot8kATXmiK2UdMcD5mLYZyxWnmI/t7kt2pIi9guwAGg1+q8Byqww31M+oG3ALOBNith/wCaPorM4KEDF+egy9DpF7E2PuPlBgUroJ5eh6Nu5jLGXjX51QQF7QsZl6Kn73WWMu2v0m1dIGICvwBzgGzDXGNNs9BtQaJiwmNQBl4xvC5+Nun+LAYPbaltdxUqyn8Bvi2jg3kKLZX8s86O1WATGf0dFBC4FBllhOo1+xbIK4/oDA2N3LysizESjnwLX0CzHR0OLBFNj7UcB8N74ojmhSDArjH73A4/Bq9rotxrYmyeQccAin8w0GZ3XGv3WAYeAzXmAOWX06wJuIWmyxxA0IWEgGyGpI+K/pReHiVs87qshnDRxk6TFnksaH7P4OElNWWK2pQDZ5zk2L5REiSSA/cABY0o7gDN0n01/dX1gjhukhsXE7ARO5NCsctVyEbARmO6xFR+68YLovN7XtitHJvb0QndmqBMVPF0AoMOSBsYAHU+hdzCqERUbIulXH8P8lFSaI0NHPLQu9YzvKbakj2GqDQ+/BehCtthsYhv6CGSZRzXLBbQ7Li5ObHmKU8U4a5Y0P0V57gl0JSmzucSGSzomqT0lxCdJhxKekaTrqKSzkmot/mGfyWWVQL370FMLTIoZCX64w76H7gtXg+tDBbP/H/v2Asotgd8AAAAASUVORK5CYII=) center/contain no-repeat}
+.sfoot .sf-cta{justify-self:end;padding:12px 22px;border-radius:999px;background:var(--ink10,rgba(255,255,255,.1));border:1px solid var(--ink50,rgba(255,255,255,.5));white-space:nowrap}
+.sfoot .sf-cta:hover{transform:translateY(-6px);background:var(--ink10,rgba(255,255,255,.14))}
+@media(max-width:700px){.sf-copy{flex-direction:column;gap:10px}.sfoot{grid-template-columns:1fr;justify-items:center}.sf-links,.sfoot .sf-cta{justify-self:center}}
+#homeFoot{padding-top:12vh}
+body.home-scrolled:not(.info-open) #infoBack{opacity:1;pointer-events:auto}
+/* ===== section capsules beside the scrollbar (home only) ===== */
+#secnav{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:13;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+#secnav.show{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+#secnav button{font:400 12px/1 'Manrope',sans-serif;letter-spacing:1.2px;color:var(--ink,#fff);padding:8px 14px;border-radius:999px;border:1px solid var(--ink50,rgba(255,255,255,.5));background:var(--ink10,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;white-space:nowrap;transition:padding .35s ease,font-size .35s ease,letter-spacing .35s ease,background .3s ease,border-color .3s ease,opacity .35s ease,transform .3s ease}
+/* inactive sections: small faded glass dots (title shows on hover) */
+#secnav button:not([aria-current]){font-size:0;letter-spacing:0;color:transparent;padding:5px;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.14);opacity:.55}
+#secnav button:not([aria-current]):hover,#secnav button:focus-visible{opacity:.95;transform:scale(1.5);background:rgba(255,255,255,.3);outline:0}
+#secnav button[aria-current]{font-size:14px;font-weight:600;padding:11px 20px;background:rgba(255,255,255,.28)}
+body.info-open #secnav,body.menu-open #secnav{display:none}
+</style>
+<style>
+#nismoBtn{position:absolute;left:50%;top:0;transform:translateX(-50%);display:none;transition:background-color .8s ease;padding:8px 18px;border:1px solid #ff2b36;border-radius:99px;background:rgba(0,0,0,.35);color:#fff;font:600 13px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}
+#nismoBtn:hover,body.nismo #nismoBtn{background:#d5101f}
+body.gtv:not(.nogl):not(.info-open) #nismoBtn{display:block}
+body.gtv:not(.nogl):not(.info-open) #cap h2{margin-bottom:60px}
+#cap h2{width:fit-content;margin-left:auto;margin-right:auto}
+body.gtv #cap h2::after{content:"\00a0Nismo";display:inline-block;vertical-align:bottom;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;color:#ff4b55;transition:max-width .9s ease,opacity .9s ease}
+body.gtv.nismo #cap h2::after{max-width:4.5em;opacity:1}
+</style>
+</head>
+<body>
+<style>html.seen #intro{display:none}html.instant *,html.instant *::before{transition:none!important}</style>
+<script>
+// Skip the logo intro only when coming back from the contact page (the flag is used up each time)
+try {
+  if (sessionStorage.getItem('udFromContact')) document.documentElement.classList.add('seen', 'instant');
+  sessionStorage.removeItem('udFromContact');
+  addEventListener('pageshow', () => sessionStorage.removeItem('udFromContact'));
+} catch (e) {}
+</script>
+<div id="intro">
+<svg viewBox="0 0 3739.31 427.89" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="806" x2="0" y2="1235">
+<stop offset="0" stop-color="#8d9198"/>
+<stop offset=".25" stop-color="#f2f4f6"/>
+<stop offset=".5" stop-color="#9a9ea5"/>
+<stop offset=".75" stop-color="#dfe2e6"/>
+<stop offset="1" stop-color="#6b6f76"/>
+</linearGradient>
+<linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc27a"/><stop offset=".5" stop-color="#ff9933"/><stop offset="1" stop-color="#d9730f"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e9eef2"/><stop offset="1" stop-color="#bcc6cf"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cd47f"/><stop offset=".5" stop-color="#1b9a47"/><stop offset="1" stop-color="#0f6b30"/></linearGradient>
+<filter id="emboss" x="-5%" y="-30%" width="110%" height="170%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+<feSpecularLighting in="blur" surfaceScale="10" specularConstant="1.2" specularExponent="28" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting>
+<feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+<feDiffuseLighting in="blur" surfaceScale="10" diffuseConstant="1" lighting-color="#ffffff" result="diff"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1.1" k2="0" k3="0" k4="0" result="lit"/>
+<feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+<feComposite in="specIn" in2="litIn" operator="arithmetic" k1="0" k2="0.8" k3="1" k4="0" result="body"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="10" result="sh"/>
+<feOffset in="sh" dx="10" dy="16" result="shOff"/>
+<feComponentTransfer in="shOff" result="shDark"><feFuncA type="linear" slope=".7"/></feComponentTransfer>
+<feMerge><feMergeNode in="shDark"/><feMergeNode in="body"/></feMerge>
+</filter>
+</defs>
+<g transform="translate(-115.69 -806.78)">
+<g id="embossGroup" filter="url(#emboss)">
+<path class="cls-1" d="M1911.36,840.07s35.76-33.2-33.2-33.2H1495.45s-38.74-.09-59.18-.09a19.14,19.14,0,0,0-11.5,4c-9.41,7.63-26,25.06-37.12,36.18L1226,1008.65c-10.7,10.7-37.77,38.16-41,41.41-6.77,6.88-19,17.62-29,17.62H697.72s-20.1-.43-29.72,9.19l-37.86,37.86s-6.63,6.53.1,6.53h944.87s22.74-.34,34.24-3.9c16.21-5,41.13-16.4,67-42.3C1720.65,1030.79,1911.36,840.07,1911.36,840.07Zm-310,203.87c-21.18,21.17-50,20.53-50,20.53h-243.8c-20.54,0-8.67-11.87-8.67-11.87l168.42-168.41c31.76-31.77,71.87-28.56,71.87-28.56h226.8c25.34,0,11.86,11.88,11.86,11.88Z"/>
+<path class="cls-1" d="M648.67,1081.16C677,1052.8,902.72,822.37,909.37,816.45c10.18-9.05,4.47-9.58-2.26-9.58H817.2c-3.81.23-12,1.71-19.87,9.58L568.16,1045.63s-17.76,21.65-56,26.14a118.77,118.77,0,0,1-12.74.8h-.1c-1.31,0-2-.08-2-.08H270.44c-25.34,0-11.86-11.87-11.86-11.87l80.77-80.77L435,884.19l74.13-74.13s1.83-3.19-11.17-3.19H461.21s-30.36.37-41.87,3.93c-16.21,5-33.5,16.37-59.39,42.27l-235,235s-35.76,33.21,33.2,33.21H540.87s20.73-.38,56.15-.38C611.14,1120.88,637.76,1092.07,648.67,1081.16Z"/>
+<path class="cls-1" d="M2617.54,1027.64s18.43-17.15-17.17-17.15H2409.5s-7.87.47,0-7.38,13.79-14.84,32.79-14.84h199.14s21.5,2.16,35.46-11.79l32.4-32.4s3.69-3.21-.81-3.21h-302.2s-57.25,2.4-92.38,37.53l-59.67,59.68S2240.76,1054,2270.1,1054H2469s4.49.63-.16,5.28l-9.38,9.39s-5.69,7.94-27.67,7.94H1860s-11-1.66.43-13,12.62-10.15,16.9-10.15h225.52s44.75.9,69-23.32l69-69S2260.33,943,2222.63,943h-304s-48.44,1.12-76.67,29.35-122.38,122.39-122.38,122.39-30,25.82,25.82,25.82h736.87s40.11,2.24,68.33-26Zm-708.28-22.39,14.12-14.12s5.56-6,18.39-6h178.79s7.79.11,4.79,4.59c0,0-3.21,4.07-5,5.93-3.46,3.65-6.89,7.21-7.42,7.71-1.58,1.5-5.87,4.23-13.21,4.23-9.78,0-189.87.28-189.87.28S1907.33,1007.17,1909.26,1005.25Z"/>
+<path class="cls-1" d="M2783,927.18h85.62c4,0,10.46-2.88,14.45-6.43l26.37-23.46c4-3.55,4-6.42,0-6.42h-85.62c-4,0-10.46,2.87-14.45,6.42L2783,920.75C2779,924.3,2779,927.18,2783,927.18Z"/>
+<path class="cls-1" d="M3845.59,1078.45H3606.23s-13.58.56-6.5-6.51l90.82-90.82s34.51-36.22-36.22-36.22H3475s-37.35-1.69-57.72,18.68l18.11-18.11s1.13-1.13-2.27-1.13h-58.85s-15.27.56-29.42,14.71l-112,112s-5.66,7.92-22.63,7.92h-57.26L3280,951.87s9.95-12.51-12.52-12.51H2983a119.07,119.07,0,0,0-18.09,1c-11.14,1.88-31.35,7-45.11,20.8l-102,102s-10.48,11.12-30.16,11.12H2751s-21.71,1.18-12.19-8.34l114.52-114.52s8-10-9.94-10h-73.1a16.57,16.57,0,0,0-5.86,1.28,38.51,38.51,0,0,0-12.58,8.55l-138.16,138.16s-36.13,31.65,17.55,31.65h352s8.78-1.27,3.75,3.75L2963,1149c-7.84,7.84-18.61,18.39-33,30.65-5.8,6.05-14.09,9.35-19.2,9.35H2715.42c-1,0-8,.3-12.29,2.49h0a27.12,27.12,0,0,0-3.63,3c-9.33,9.21-28.55,27.55-35.69,34.71-2.87,2.87-1.2,5.12,3,5.12h284s42.45,4.38,63.31-16.46l93-93h143.82s43.57,1.13,78.09-33.39l85.44-85.44a80.59,80.59,0,0,1,44.7-14.15h109.78s6.53,1.92,0,8.45L3473,1096.25s-22,27.34,27.33,27.34h299.47a50,50,0,0,0,29.42-14L3853,1085.8S3860.87,1078.45,3845.59,1078.45Zm-787.44-14.2a30.1,30.1,0,0,1-23.1,9H2917c-7.7,0-4.71-4.71-4.71-4.71l74-74c10-10,24.38-9.2,24.38-9.2h117.42c8.77,0,4.49,4.49,4.49,4.49Z"/>
+</g>
+<path class="cls-2 bar" d="M863.54,1049.59H753.76c-3.13,0-8.19,2.53-11.32,5.66l-61.11,61.11H802.42l61.12-61.11C866.66,1052.12,866.66,1049.59,863.54,1049.59Z"/>
+<path class="cls-3 bar" d="M993.68,1049.59H883.91c-3.13,0-8.2,2.53-11.32,5.66l-61.11,61.11H932.57l61.11-61.11C996.81,1052.12,996.81,1049.59,993.68,1049.59Z"/>
+<path class="cls-4 bar" d="M1122.7,1049.59H1012.92c-3.12,0-8.19,2.53-11.32,5.66l-61.11,61.11h121.09l61.12-61.11C1125.82,1052.12,1125.82,1049.59,1122.7,1049.59Z"/>
+</g>
+</svg>
+</div>
+<canvas id="studio"></canvas>
+<div id="fb"></div>
+<!-- ===== SITE FOOTER: edit the three links here; used on the home page and every project page ===== -->
+<template id="footTpl"><footer class="sfoot">
+<nav class="sf-links" aria-label="Social"><a href="https://www.instagram.com/u_design.hub/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/udit-tamrakar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/UditTamrakar" target="_blank" rel="noopener">Behance</a></nav>
+<span class="sf-copy"><span class="sf-logo" aria-hidden="true"></span><span>&copy; 2026 U_Design. All rights reserved.</span></span>
+<a class="sf-cta" href="contact.html">Contact us</a>
+</footer></template>
+<header id="hdr" class="ui"><div><button class="glass">Contact us</button></div><div id="logoSlot"><span id="hdrSep" aria-hidden="true">|</span><span id="hdrName" aria-hidden="true">Udit Tamrakar</span></div><div class="right"><button id="burger" class="glass" aria-label="Menu"><span></span><span></span><span></span></button></div></header>
+<div id="fade" class="ui"></div>
+<button id="prev" class="glass nav ui" aria-label="Previous car"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg></button>
+<button id="next" class="glass nav ui" aria-label="Next car"><svg viewBox="0 0 12 20"><path d="M2 2l8 8-8 8"/></svg></button>
+<div id="menuOverlay"></div>
+<nav id="menu"><button id="menuClose" class="glass" aria-label="Close menu"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button><div class="proj"><a href="#" class="ptrig"><svg class="chev" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg><small>01</small>Projects</a><div class="sub"><a href="#" data-project="Virasat"><small>01</small>Virasat</a><a href="#" data-project="GT-V"><small>02</small>Nissan GT-V</a><a href="#" data-project="GT-V" data-nismo="1"><small>03</small>Nissan GT-V Nismo</a><a href="#" data-project="Scorpio Reborn"><small>04</small>Mahindra Scorpio Reborn</a><a href="#" data-project="Scorpio Getaway"><small>05</small>Mahindra Scorpio Getaway Reborn</a><a href="#" data-project="Celeste"><small>06</small>Celeste</a><a href="#" data-project="Stratosphere"><small>07</small>Mitsubishi Stratosphere</a><div class="pv pv0"></div><div class="pv pv1"></div><div class="pv pv2"></div><div class="pv pv3"></div><div class="pv pv4"></div><div class="pv pv5"></div><div class="pv pv6"></div></div></div><a href="#"><small>02</small>Visualize my cars</a><a class="drive" href="#"><small>03</small>Drive my cars</a><div class="dpv" aria-hidden="true"></div><a href="about.html"><small>04</small>About</a><a href="contact.html"><small>05</small>Contact</a></nav>
+<div id="cap" class="ui"><small>Nissan</small><h2>GT-V</h2><small class="collab"></small><div id="dots" aria-hidden="true"></div><button class="glass">View project</button><button id="nismoBtn" type="button" aria-pressed="false">Go Nismo</button></div><div id="info"></div><main id="home"><div class="hwrap">
+<section id="who" class="hsec">
+<small class="ilabel rv">About</small>
+<h2 class="hbig rv">Automotive design with a sense of place.</h2>
+<p class="hlead rv">Based in Turin, Italy, with roots in India, I&rsquo;m an automotive designer working across exterior design, interior design and CMF, combining creative ideation with digital modelling and visualisation to bring concepts to life.</p>
+<dl class="imeta rv">
+<div><dt>Based</dt><dd>Turin &amp; India</dd></div>
+<div><dt>Focus</dt><dd>Exterior, Interior, CMF &amp; Visualisation</dd></div>
+<div><dt>Approach</dt><dd>Heritage-led storytelling</dd></div>
+<div><dt>Work</dt><dd>Concepts &amp; freelance</dd></div>
+</dl>
+<div class="abk rv">
+<div class="aedu"><h3>Education</h3>
+<div class="aitem"><span class="ayr">2025 &ndash; 2026</span><div class="atx"><b>Master&rsquo;s in Automotive &amp; Interaction Design</b><span>Istituto d&rsquo;Arte Applicata e Design, Torino, Italy</span></div></div>
+<div class="aitem"><span class="ayr">2020 &ndash; 2024</span><div class="atx"><b>Bachelor&rsquo;s in Transportation &amp; Automotive Design</b><span>World University of Design, Sonipat, India</span></div></div>
+</div>
+<div class="aexp"><h3>Experience</h3>
+<div class="aitem"><span class="ayr">2020 &ndash; Present</span><div class="atx"><b>U_Design (Freelance)</b><span>Automotive Design, Design Consultation, Graphic Design, Branding</span></div></div>
+<div class="aitem"><span class="ayr">Oct 2025 &ndash; Feb 2026</span><div class="atx"><b>Mahindra Advanced Design Studio</b><span>Student Intern &ndash; Master Thesis</span></div></div>
+<div class="aitem"><span class="ayr">Jan &ndash; May 2024</span><div class="atx"><b>Ozone Motors</b><span>Transportation Design Intern, Internship &amp; Bachelor thesis</span></div></div>
+<div class="aitem"><span class="ayr">Jul &ndash; Aug 2023</span><div class="atx"><b>Maruti Suzuki India Limited</b><span>Exterior Design Intern, Summer internship</span></div></div>
+</div>
+</div>
+</section>
+<section id="projects" class="hsec">
+<div class="hhead rv"><h2 class="hmid">Projects</h2></div>
+<div class="pgrid rv">
+<!-- To add a cover image: remove class "ph" and the <span>, then add style="background-image:url(images/virasat/cover.webp)" on .pimg. Set the real link in href. -->
+<a class="pcard" href="#" data-project="Virasat"><div class="pimg" role="img" aria-label="Virasat hypercar concept, front view" style="background-image:url(images/virasat.webp)"></div><div class="pmeta"><small>01 &middot; Heritage led design</small><h3>Virasat</h3><p>A hypercar shaped by the cultural story of Madhya Pradesh.</p></div></a>
+<a class="pcard" href="#" data-project="Scorpio Reborn"><div class="pimg" role="img" aria-label="Mahindra Scorpio Reborn concept mid-jump" style="background-image:url(images/scorpio.webp)"></div><div class="pmeta"><small>02 &middot; Reinterpretation</small><h3>Mahindra Scorpio Reborn</h3><p>The Scorpio reimagined for 2035, a Master&rsquo;s thesis with Mahindra Advanced Design.</p></div></a>
+<a class="pcard" href="#" data-project="GT-V"><div class="pimg" role="img" aria-label="Nissan GT-V concept, rear view" style="background-image:url(images/gtv.webp)"></div><div class="pmeta"><small>03 &middot; New Gen</small><h3>Nissan GT-V</h3><p>Placeholder line about the idea, the audience and the feeling.</p></div></a>
+</div>
+<!-- More projects: revealed by the All Projects button (no page change) -->
+<div class="pwrap" id="pwrap"><div class="pgrid pmore" id="pmore">
+<a class="pcard" href="#" data-project="Stratosphere"><div class="pimg" role="img" aria-label="Mitsubishi Stratosphere concept" style="background-image:url(images/stratosphere.webp)"></div><div class="pmeta"><small>04 &middot; Experience vehicle</small><h3>Mitsubishi Stratosphere</h3><p>A Mitsubishi concept, placeholder line about the idea, the audience and the feeling.</p></div></a>
+<a class="pcard" href="#" data-project="Celeste"><div class="pimg" role="img" aria-label="Celeste concept car" style="background-image:url(images/celeste.webp)"></div><div class="pmeta"><small>05 &middot; Retro themed</small><h3>Celeste</h3><p>A retro-modern supercar concept.</p></div></a>
+<a class="pcard" href="#" data-project="Scorpio Getaway"><div class="pimg" role="img" aria-label="Mahindra Scorpio Getaway pickup concept, side view" style="background-image:url(images/getaway.webp)"></div><div class="pmeta"><small>06 &middot; Pickup</small><h3>Scorpio Getaway</h3><p>The Scorpio reimagined as an adventure-ready pickup.</p></div></a>
+</div></div>
+<div class="allwrap rv"><div class="allsplit" id="allSplit"><button type="button" class="allbtn glass bud" id="lessBtn" tabindex="-1" aria-hidden="true"><span>Show less</span> <b>&uarr;</b></button><button type="button" class="allbtn glass" id="allBtn" aria-expanded="false" aria-controls="pmore"><span>All Projects</span> <b>&darr;</b></button><a class="allbtn glass bud" id="moreLink" href="https://www.behance.net/UditTamrakar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span>More</span><i class="ico" aria-label="Behance">B&emacr;</i></a></div></div>
+</section>
+<section id="services" class="hsec">
+<div class="hhead rv"><small class="ilabel">Services</small><h2 class="hmid">What I do</h2></div>
+<div class="sgrid rv">
+<a class="scard" href="contact.html"><span class="n">01</span><h3>Design &amp; Ideation</h3><p>From brief to first idea: research, moodboards, sketching and design themes for exteriors, interiors and CMF.</p><ul><li>Sketching</li><li>Themes</li><li>CMF</li></ul></a>
+<a class="scard" href="contact.html"><span class="n">02</span><h3>Visualization</h3><p>Surfacing and 3D modelling through to polished renders and interactive 3D, so a concept can be seen from every angle.</p><ul><li>3D modelling</li><li>Rendering</li><li>Interactive 3D</li><li>AI Visualization</li></ul></a>
+<a class="scard" href="contact.html"><span class="n">03</span><h3>Consulting</h3><p>A design eye on your project: direction, concept reviews and storytelling to sharpen an idea before it is built.</p><ul><li>Design direction</li><li>Reviews</li><li>Storytelling</li></ul></a>
+</div>
+</section>
+<div id="homeFoot"></div>
+</div></main><div id="sbar" aria-hidden="true"><i></i></div><div id="scrollHint">Scroll<svg viewBox="0 0 14 8"><path d="M1 1l6 6 6-6"/></svg></div><button id="infoBack" class="glass">Back to top</button>
+
+<script>
+// Detect low-end/mobile devices immediately so intro + CSS stay smooth
+const __lowPerf = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 4 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+if (__lowPerf) {
+  document.body.classList.add('low-perf');
+  var __eg = document.getElementById('embossGroup'); if (__eg) __eg.removeAttribute('filter');
+  // glow copies of the tricolor bars, placed behind the logo (removed again before the logo is copied to the header)
+  if (__eg) document.querySelectorAll('#intro .bar').forEach(function (b) { var c = b.cloneNode(); c.setAttribute('class', 'bar-glow ' + b.getAttribute('class').replace('bar', '').trim()); __eg.parentNode.insertBefore(c, __eg); });
+}
+
+// Intro sequence (never hangs if window already loaded)
+window.__introDone = false;
+const seen = document.documentElement.classList.contains('seen');
+const minTime = new Promise(r => setTimeout(r, seen ? 0 : 2450));
+const loaded = document.readyState !== 'loading'
+  ? Promise.resolve()
+  : new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+
+Promise.all([minTime, loaded]).then(() => {
+  const intro = document.getElementById('intro'), src = intro.querySelector('svg'), a = src.getBoundingClientRect();
+  const lg = src.cloneNode(true);
+  lg.setAttribute('class', 'logo');
+  lg.querySelectorAll('.bar-glow').forEach(e => e.remove());
+  var __d = lg.querySelector('defs'); if (__d) __d.remove();
+  lg.querySelectorAll('[filter]').forEach(e => e.removeAttribute('filter'));
+  lg.style.opacity = 0;
+  lg.style.transition = 'opacity .35s, transform .8s cubic-bezier(.65,0,.35,1)';
+  document.getElementById('logoSlot').appendChild(lg);
+  document.body.classList.add('ready');
+
+  const done = () => {
+    window.__introDone = true;
+    window.dispatchEvent(new Event('introdone'));
+  };
+
+  if (seen) { // back from contact: show the finished page straight away
+    lg.style.transition = 'none';
+    lg.style.opacity = 1;
+    document.getElementById('logoSlot').classList.add('split');
+    intro.remove();
+    done();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('instant')));
+    return;
+  }
+
+  // One flying logo, two stacked layers: the 3D look and the final white, cross-faded during the flight
+  const fly = document.createElement('div');
+  fly.id = 'fly';
+  const solid = src.cloneNode(true), white = src.cloneNode(true);
+  white.classList.add('wht');
+  white.querySelectorAll('defs').forEach(e => e.remove());
+  white.querySelectorAll('[filter]').forEach(e => e.removeAttribute('filter'));
+  [solid, white].forEach(l => {
+    l.querySelectorAll('.bar-glow').forEach(e => e.remove());
+    l.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;will-change:opacity';
+    fly.appendChild(l);
+  });
+  white.style.opacity = 0;
+  solid.style.transition = 'opacity .45s ease-in .45s';
+  white.style.transition = 'opacity .85s ease-in-out';
+  fly.style.cssText = 'position:fixed;left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;z-index:100;margin:0;will-change:transform;transform-origin:0 0;transition:transform .9s cubic-bezier(.65,0,.35,1)';
+  document.body.appendChild(fly);
+  src.style.visibility = 'hidden';
+  intro.classList.add('hide');
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const b = lg.getBoundingClientRect(), s = b.width / a.width;
+    fly.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + s + ')';
+    white.style.opacity = 1;
+    solid.style.opacity = 0;
+  }));
+  setTimeout(() => { lg.style.opacity = 1; setTimeout(() => { fly.remove(); intro.remove(); }, 250); }, 950);
+  // once the logo has landed in the top bar, slide the logo left and reveal "| Udit Tamrakar" with the | at the centre
+  setTimeout(() => document.getElementById('logoSlot').classList.add('split'), 1100);
+
+  done();
+});
+
+
+// ---- Slide data (shared by the 3D scene and the 2D fallback) ----
+window.UD_SLIDES = [
+  { theme: '#2e0854', glow: 0xa066ff, paint: 0x3a3d46, len: 5.4, cabin: { w: 2.05, h: .46, x: -.3, y: 1.08 }, roof: { w: 1.75, x: -.3, y: 1.34 }, label: 'Nissan', title: 'GT-V', glb: 'models/gtv.glb' },
+  { theme: '#7a3305', paint: 0xc9d1d9, len: 5.3, cabin: { w: 2, h: .5, x: -.2, y: 1.095 }, roof: { w: 1.7, x: -.2, y: 1.385 }, label: 'U_DESIGN', title: 'Virasat', glb: 'models/virasat.glb' },
+  { theme: '#6e5d44', paint: 0x161a20, len: 5.5, cabin: { w: 2.1, h: .42, x: -.45, y: 1.06 }, roof: { w: 1.8, x: -.45, y: 1.29 }, label: 'Mahindra', title: 'Scorpio Reborn', sub: 'In collaboration with Mahindra Advanced Design Studio', glb: 'models/scorpio.glb' },
+  { theme: '#6b4027', paint: 0xd9dde2, len: 5.2, cabin: { w: 2, h: .5, x: -.2, y: 1.095 }, roof: { w: 1.7, x: -.2, y: 1.385 }, label: 'Mitsubishi', title: 'Stratosphere', glb: 'models/stratosphere.glb' },
+  { theme: '#54154a', paint: 0x9c2c85, len: 5.3, cabin: { w: 2, h: .5, x: -.2, y: 1.095 }, roof: { w: 1.7, x: -.2, y: 1.385 }, label: 'U_DESIGN', title: 'Celeste', glb: 'models/celeste.glb' },
+  { theme: '#6a6e0a', paint: 0xd2d81a, len: 5.6, cabin: { w: 2.1, h: .46, x: -.5, y: 1.08 }, roof: { w: 1.8, x: -.5, y: 1.32 }, label: 'Mahindra', title: 'Scorpio Getaway', glb: 'models/getaway.glb' }
+];
+
+// ---- Theme CSS vars (plain rgb math, no color-mix, so old WebViews work) ----
+window.udCssTheme = function (hex) {
+  var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  var L = (0.299 * r + 0.587 * g + 0.114 * b) / 255, ink = L > 0.62 ? [11, 44, 36] : [255, 255, 255];
+  var mix = function (a, b2, t) { return Math.round(a * t + b2 * (1 - t)); };
+  var f = [mix(r, 22, .38), mix(g, 22, .38), mix(b, 25, .38)].join(',');
+  var st = document.documentElement.style;
+  st.setProperty('--theme', hex);
+  st.setProperty('--ink', 'rgb(' + ink.join(',') + ')');
+  st.setProperty('--ink50', 'rgba(' + ink.join(',') + ',.5)');
+  st.setProperty('--ink10', 'rgba(' + ink.join(',') + ',.1)');
+  st.setProperty('--theme-dark', 'rgb(' + [mix(r, 0, .82), mix(g, 0, .82), mix(b, 0, .82)].join(',') + ')');
+  st.setProperty('--fadec', 'rgb(' + f + ')');
+  st.setProperty('--fadec65', 'rgba(' + f + ',.65)');
+  st.setProperty('--fadec0', 'rgba(' + f + ',0)');
+};
+window.udCssTheme('#2e0854');
+
+// ---- 2D fallback: if WebGL/the 3D scene can't run, a flat car still shows and the arrows still work ----
+window.__fallback = function (why) {
+  if (window.__fbOn) return; window.__fbOn = true;
+  document.body.classList.add('nogl');
+  if (window.__dbg) window.__dbg('FALLBACK: ' + why);
+  var S = window.UD_SLIDES, host = document.getElementById('fb'), cur = 0, busy = false;
+  var hexs = function (n) { return '#' + ('000000' + n.toString(16)).slice(-6); };
+  var car = function (c) {
+    var L = 360 + (c.len - 4.2) * 90, x0 = 300 - L / 2, x1 = 300 + L / 2, paint = hexs(c.paint);
+    return '<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg">' +
+      '<ellipse cx="300" cy="196" rx="' + (L * .55) + '" ry="12" fill="rgba(0,0,0,.28)"/>' +
+      '<path d="M' + (x0 + 40) + ',152 L' + (x0 + 70) + ',152 L' + (x0 + 105) + ',92 Q' + (x0 + 112) + ',80 ' + (x0 + 128) + ',80 L' + (x1 - 128) + ',80 Q' + (x1 - 108) + ',80 ' + (x1 - 92) + ',96 L' + (x1 - 60) + ',152 Z" fill="#07090c"/>' +
+      '<path d="M' + (x0 + 100) + ',96 L' + (x1 - 96) + ',96" stroke="' + paint + '" stroke-width="10" stroke-linecap="round"/>' +
+      '<rect x="' + x0 + '" y="112" width="' + L + '" height="58" rx="26" fill="' + paint + '"/>' +
+      '<rect x="' + (x1 - 14) + '" y="126" width="12" height="14" rx="4" fill="#fff"/><rect x="' + (x0 + 2) + '" y="126" width="12" height="14" rx="4" fill="#ff2222"/>' +
+      [x0 + 78, x1 - 78].map(function (x) { return '<circle cx="' + x + '" cy="172" r="30" fill="#0b0b0c"/><circle cx="' + x + '" cy="172" r="17" fill="#cfd3d8"/><circle cx="' + x + '" cy="172" r="5" fill="#30333a"/>'; }).join('') +
+      '</svg>';
+  };
+  var caption = function (k) {
+    document.querySelector('#cap small').textContent = S[k].label;
+    document.querySelector('#cap h2').textContent = S[k].title;
+    document.querySelector('#cap .collab').textContent = S[k].sub || '';
+    window.udCssTheme(S[k].theme);
+  };
+  host.innerHTML = car(S[0]); caption(0);
+  var go = function (d) {
+    if (busy) return; busy = true;
+    var to = (cur + d + S.length) % S.length, el = host.firstChild;
+    el.classList.add('out');
+    setTimeout(function () {
+      cur = to; host.innerHTML = car(S[to]); caption(to);
+      var n = host.firstChild; n.classList.add('pre');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.remove('pre'); setTimeout(function () { busy = false; }, 700); }); });
+    }, 600);
+  };
+  document.getElementById('prev').addEventListener('click', function () { go(-1); });
+  document.getElementById('next').addEventListener('click', function () { go(1); });
+  // jump for the 2D fallback (used by the card/menu clicks wired in studio.js when 3D can't run)
+  window.udJumpTo = function (t) { var k = S.findIndex(function (s) { return s.title === (t === 'GT-V Nismo' ? 'GT-V' : t); }); if (k < 0) return; cur = k; host.innerHTML = car(S[k]); caption(k); };
+};
+
+// ---- Debug overlay: open the page with ?debug to see what a phone is doing ----
+if (/[?&]debug/.test(location.search)) {
+  var __pre = document.createElement('pre'); __pre.id = 'dbg';
+  document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(__pre); });
+  window.__dbg = function (m) { __pre.textContent += m + '\n'; };
+  window.addEventListener('error', function (e) { window.__dbg('ERR ' + e.message + ' @' + (e.lineno || '?')); });
+  window.addEventListener('unhandledrejection', function (e) { window.__dbg('REJ ' + (e.reason && e.reason.message || e.reason)); });
+}
+
+// ---- Watchdog: if the 3D scene hasn't come up 10s after the intro ends, switch to the 2D car ----
+window.addEventListener('introdone', function () {
+  setTimeout(function () { if (!window.__sceneReady) window.__fallback('3D scene did not start'); }, document.documentElement.classList.contains('seen') ? 17000 : 16000);
+}, { once: true });
+
+// Menu wiring
+document.getElementById('burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+document.getElementById('menuClose').addEventListener('click', () => document.body.classList.remove('menu-open'));
+document.getElementById('menuOverlay').addEventListener('click', () => document.body.classList.remove('menu-open'));
+addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('menu-open'); });
+document.querySelectorAll('#menu a:not(.ptrig)').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === '#') e.preventDefault(); document.body.classList.remove('menu-open'); }));
+document.querySelector('#hdr > div:first-child .glass').addEventListener('click', () => { location.href = 'contact.html'; });
+(function() {
+  const t = document.querySelector('#menu .ptrig'), p = t.parentNode;
+  t.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); p.classList.toggle('open'); });
+  new MutationObserver(() => { if (!document.body.classList.contains('menu-open')) p.classList.remove('open'); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+(function() {
+  const sub = document.querySelector('#menu .sub'), links = sub.querySelectorAll('a');
+  const off = () => { delete sub.dataset.pv; };
+  links.forEach((a, i) => { const on = () => { sub.dataset.pv = i; }; a.addEventListener('mouseenter', on); a.addEventListener('focus', on); });
+  sub.addEventListener('mouseleave', off);
+  new MutationObserver(() => { if (!document.body.classList.contains('menu-open')) off(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+// ---- Project info page: View project -> page becomes scrollable ----
+// Content is looked up by the project title shown on the caption (#cap h2).
+// To add a project: copy the 'default' entry, give it the exact title as the key, and fill it in.
+// Images: set img:'images/virasat/brief.webp' (1600x1000) and optionally img800:'images/virasat/brief-800.webp'.
+window.UD_PROJECTS = {
+  'default': {
+    tagline: 'One or two lines that sum up the project: the idea, the audience, the feeling.',
+    meta: [['Role', 'Exterior design & visualization'], ['Year', '2025'], ['Tools', 'Alias, Blender, Photoshop, AI Visualisation'], ['Type', 'Concept']],
+    sections: [
+      { h: 'Brief', p: 'What was the problem or the starting idea? Who is it for, and what had to be true for it to work?', img: 'images/step-1.jpg' },
+      { h: 'Research & moodboard', p: 'References, heritage, competitors and the mood that shaped the direction.', img: 'images/step-2.jpg' },
+      { h: 'Sketching', p: 'Early thumbnails, design themes and how the proportions were found.', img: 'images/step-3.jpg' },
+      { h: '3D modelling', p: 'Surfacing, key lines and the decisions made while building the form.', img: 'images/step-4.jpg' },
+      { h: 'Colour, material & finish', p: 'Paint, trim, glass and wheel choices, and why they suit the concept.', img: 'images/step-5.jpg' },
+      { h: 'Final renders', p: 'The finished presentation views and what you would do next.', img: 'images/step-6.jpg' }
+    ]
+  }
+};
+window.UD_PROJECTS['Virasat'] = {
+  tagline: 'A hypercar shaped by the cultural story of Madhya Pradesh.',
+  note: 'The state I come from.',
+  meta: [['Role', 'Exterior, Interior, CMF & Visualization'], ['Year', '2025'], ['Tools', 'Hand Sketch, Blender, Photoshop, AI Visualisation'], ['Type', 'Concept']],
+  sections: window.UD_PROJECTS['default'].sections.map(function (sec) {
+    if (sec.h === 'Brief') return Object.assign({}, sec, { p: 'The objective was to create a vehicle inspired by the place of my origin.', img: 'images/virasat/brief.webp', img800: 'images/virasat/brief-800.webp' });
+    if (sec.h === 'Research & moodboard') return Object.assign({}, sec, { p: 'A video moodboard referencing to the heritage of the Heart of India and the mood that shaped the direction.', video: 'images/virasat/moodboard.mp4', poster: 'images/virasat/moodboard-poster.jpg' });
+    return sec;
+  })
+};
+window.UD_PROJECTS['GT-V'] = {
+  tagline: 'A personal design concept that reimagines Nissan\u2019s Grand Tourer legacy for a new generation.',
+  meta: [['Role', 'Exterior design & visualization'], ['Year', '2026'], ['Tools', 'Hand Sketch, Photoshop, Blender, AI Visualisation'], ['Type', 'Concept']],
+  sections: window.UD_PROJECTS['default'].sections
+};
+window.UD_PROJECTS['GT-V Nismo'] = {
+  tagline: 'The GT-V pushed further: the Nismo take on Nissan\u2019s Grand Tourer, sharper, lower and track-bred.',
+  meta: [['Role', 'Exterior design & visualization'], ['Year', '2026'], ['Tools', 'Hand Sketch, Photoshop, Blender, AI Visualisation'], ['Type', 'Concept']],
+  sections: window.UD_PROJECTS['default'].sections
+};
+window.UD_PROJECTS['Scorpio Reborn'] = {
+  tagline: 'Reimagining India\u2019s icons for the year 2035 \u2014 the Thar, the Scorpio, the Bolero.',
+  meta: [['Role', 'Exterior, Interior design & Visualization'], ['Year', '2025\u201326'], ['Tools', 'Hand Sketch, Photoshop, Blender, Unreal (AR Visualization), AI Visualisation'], ['Type', 'Group Thesis project']],
+  sections: window.UD_PROJECTS['default'].sections
+};
+window.UD_PROJECTS['Stratosphere'] = {
+  tagline: 'An exploration of elevated experience in autonomous urban mobility.',
+  meta: [['Role', 'Exterior, Interior, CMF & Visualization'], ['Year', '2026'], ['Tools', 'Hand Sketch, Photoshop, Blender, AI Visualisation'], ['Type', 'Concept']],
+  sections: window.UD_PROJECTS['default'].sections
+};
+window.UD_PROJECTS['Scorpio Getaway'] = {
+  tagline: 'The Scorpio reimagined as an adventure-ready pickup, built for the open road and beyond.',
+  meta: [['Role', 'Exterior design & Visualization'], ['Tools', 'Blender, AI Visualisation'], ['Type', 'Concept']],
+  sections: window.UD_PROJECTS['default'].sections
+};
+window.UD_PROJECTS['Celeste'] = {
+  tagline: 'A retro-styled supercar bridging past and future, reimagining timeless automotive emotion.',
+  meta: [['Role', 'Exterior & Visualization'], ['Year', '2024\u201325'], ['Tools', 'Hand Sketch, Photoshop, Alias SubD, Blender, AI Visualisation'], ['Type', 'Heritage led Styling']],
+  sections: window.UD_PROJECTS['default'].sections
+};
+(function() {
+  const body = document.body, info = document.getElementById('info'), capEl = document.getElementById('cap');
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  let closing = false, ticking = false, io = null, armed = false, suppress = false, pinned = null;
+
+  function render() {
+    let title, label;
+    if (pinned) { title = pinned; const base = pinned === 'GT-V Nismo' ? 'GT-V' : pinned, sl = (window.UD_SLIDES || []).find(x => x.title === base); label = sl ? sl.label : capEl.querySelector('small').textContent; }
+    else { title = capEl.querySelector('h2').textContent.trim(); label = capEl.querySelector('small').textContent;
+      if (title === 'GT-V' && body.classList.contains('nismo')) title = 'GT-V Nismo'; }
+    const d = window.UD_PROJECTS[title] || window.UD_PROJECTS['default'];
+    info.textContent = '';
+    const w = el('div', 'iwrap');
+    w.appendChild(el('small', 'ilabel', label));
+    w.appendChild(el('h1', 'ititle', title));
+    w.appendChild(el('p', 'itag' + (d.note ? ' has-note' : ''), d.tagline));
+    if (d.note) w.appendChild(el('small', 'ilabel inote', d.note));
+    const meta = el('dl', 'imeta');
+    d.meta.forEach(m => { const g = el('div'); g.appendChild(el('dt', null, m[0])); g.appendChild(el('dd', null, m[1])); meta.appendChild(g); });
+    w.appendChild(meta);
+    if (io) io.disconnect();
+    io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+    d.sections.forEach((s, i) => {
+      const sec = el('section', 'isec rv' + (i % 2 ? ' flip' : ''));
+      const tx = el('div', 'itx');
+      tx.appendChild(el('small', null, (i < 9 ? '0' : '') + (i + 1)));
+      tx.appendChild(el('h3', null, s.h));
+      tx.appendChild(el('p', null, s.p));
+      const fig = el('figure', 'ifig');
+      if (s.video) {
+        const v = document.createElement('video'); v.src = s.video; if (s.poster) v.poster = s.poster;
+        v.muted = true; v.loop = true; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+        v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+        v.onerror = () => { fig.className += ' ph'; fig.replaceChildren(el('span', null, 'Video \u00b7 1600 \u00d7 1000')); };
+        fig.appendChild(v);
+        if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); }), { threshold: .5 }).observe(v);
+      } else if (s.img) {
+        const im = new Image(); im.alt = s.h; im.loading = 'lazy'; im.decoding = 'async';
+        if (s.img800) im.srcset = s.img800 + ' 800w, ' + s.img + ' 1600w';
+        im.sizes = '(min-width:900px) 58vw, 100vw'; im.onerror = () => { fig.className += ' ph'; fig.replaceChildren(el('span', null, 'Image \u00b7 1600 \u00d7 1000')); }; im.src = s.img; fig.appendChild(im);
+      } else { fig.className += ' ph'; fig.appendChild(el('span', null, 'Image \u00b7 1600 \u00d7 1000')); }
+      sec.appendChild(tx); sec.appendChild(fig); w.appendChild(sec);
+      if (io) io.observe(sec); else sec.className += ' in';
+    });
+    w.appendChild(document.getElementById('footTpl').content.cloneNode(true));
+    info.appendChild(w);
+  }
+
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      body.classList.toggle('info-scrolled', scrollY > 40 && body.classList.contains('info-open'));
+      if (scrollY > 40 && !suppress && body.classList.contains('info-open')) armed = true;
+      if (scrollY < 2) {
+        if (suppress) { suppress = false; armed = false; }
+        else if (closing || armed) finishClose();
+      }
+    });
+  }
+  // Slow cinematic auto-scroll on project pages; any manual input hands control to the user
+  let autoRaf = 0, autoTimer = 0;
+  function stopAuto() { clearTimeout(autoTimer); cancelAnimationFrame(autoRaf); autoRaf = 0; autoTimer = 0; }
+  function startAuto(delay) {
+    stopAuto();
+    autoTimer = setTimeout(() => {
+      if (!body.classList.contains('info-open') || closing) return;
+      const de = document.documentElement, v = Math.max(40, innerHeight * 0.07);
+      let y = scrollY, last = y, t0 = 0, prev = 0;
+      const step = ts => {
+        if (!body.classList.contains('info-open') || closing) { autoRaf = 0; return; }
+        if (!t0) t0 = prev = ts;
+        if (Math.abs(scrollY - last) > 4) { autoRaf = 0; return; }
+        const dt = Math.min(0.05, (ts - prev) / 1000), k = Math.min(1, (ts - t0) / 500);
+        prev = ts;
+        y += v * k * k * (3 - 2 * k) * dt;
+        const max = de.scrollHeight - innerHeight;
+        if (y >= max) { scrollTo(0, max); autoRaf = 0; return; }
+        scrollTo(0, y); last = y;
+        autoRaf = requestAnimationFrame(step);
+      };
+      autoRaf = requestAnimationFrame(step);
+    }, delay);
+  }
+  ['wheel', 'touchstart', 'pointerdown'].forEach(ev => addEventListener(ev, stopAuto, { passive: true, capture: true }));
+  addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(e.key) > -1) stopAuto(); }, true);
+  function finishClose() { pinned = null; stopAuto(); closing = false; armed = false; suppress = false; body.classList.remove('info-open', 'info-scrolled'); info.textContent = ''; if (io) { io.disconnect(); io = null; } }
+  function openInfo() {
+    if (body.classList.contains('info-open')) return;
+    closing = false; armed = false; suppress = false; render(); body.classList.add('info-open'); scrollTo(0, 0); startAuto(0);
+  }
+  function closeInfo(instant) {
+    if (!body.classList.contains('info-open')) return;
+    if (instant || scrollY < 2) { scrollTo(0, 0); finishClose(); return; }
+    closing = true; scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => { if (closing) { scrollTo(0, 0); finishClose(); } }, 1500);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  capEl.querySelector('button').addEventListener('click', () => { pinned = null; openInfo(); });
+  // open any project's page directly (home cards + menu), without stepping the carousel
+  window.udOpenProject = function (t) { pinned = t; if (body.classList.contains('info-open')) { closing = false; render(); scrollTo(0, 0); startAuto(0); } else openInfo(); };
+  document.getElementById('infoBack').addEventListener('click', () => closeInfo(false));
+  function toTop() {
+    pinned = null;
+    if (!body.classList.contains('info-open') || closing) return;
+    if (scrollY > 2) { suppress = true; scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  ['prev', 'next'].forEach(id => document.getElementById(id).addEventListener('click', toTop));
+  new MutationObserver(() => { if (body.classList.contains('info-open') && !closing) { render(); startAuto(1500); } })
+    .observe(capEl.querySelector('h2'), { childList: true, characterData: true, subtree: true });
+  addEventListener('keydown', e => {
+    if (!body.classList.contains('info-open')) return;
+    if (e.key === 'Escape' && !body.classList.contains('menu-open')) closeInfo(false);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') toTop();
+  }, true);
+})();
+// ---- Home sections: reveal on scroll, hide hero UI once scrolled, menu + button wiring ----
+(function() {
+  const body = document.body, home = document.getElementById('home');
+  document.getElementById('homeFoot').appendChild(document.getElementById('footTpl').content.cloneNode(true));
+  const items = home.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(n => io.observe(n));
+  } else items.forEach(n => n.classList.add('in'));
+  let t = false;
+  const upd = () => { t = false; body.classList.toggle('home-scrolled', scrollY > 40); body.classList.toggle('hp-on', scrollY > 2); body.style.setProperty('--hp', Math.max(0, Math.min(1, 1 - scrollY / (innerHeight * .35))).toFixed(3)); };
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+  home.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  document.getElementById('infoBack').addEventListener('click', () => { if (!body.classList.contains('info-open')) scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+// ---- Project links (home cards + menu) are wired in studio.js: jump to the model, then open its page ----
+// ---- All Projects: the pill divides in two, the project area grows open (pushing Services down) and the cards rise in; Show less reverses it ----
+(function() {
+  const box = document.getElementById('allSplit'), btn = document.getElementById('allBtn'), less = document.getElementById('lessBtn'), mor = document.getElementById('moreLink'), more = document.getElementById('pmore'), pw = document.getElementById('pwrap');
+  if (!box || !btn || !less || !mor || !more || !pw) return;
+  let isOpen = false, raf = 0;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  more.querySelectorAll('.pcard').forEach((c, i) => c.style.setProperty('--i', i));
+  const vis = (el, on) => { if (on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); el.tabIndex = on ? 0 : -1; };
+  // each pill starts from the exact centre of the group, so they come out of the All Projects pill
+  const aim = () => { const c = box.clientWidth / 2; [less, mor].forEach(el => el.style.setProperty('--tx', (c - (el.offsetLeft + el.offsetWidth / 2)) + 'px')); };
+  aim(); addEventListener('resize', () => { if (!isOpen) aim(); });
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // one tween drives both the area height and the scroll offset with the same easing, so the pills stay put while the cards open/close above them
+  function tween(to, end) {
+    cancelAnimationFrame(raf);
+    const from = pw.offsetHeight, d = to - from, y0 = scrollY;
+    if (!d) { end(); return; }
+    if (still) { pw.style.height = to + 'px'; end(); return; }
+    const dur = Math.max(750, Math.min(1250, Math.abs(d) * 1.2)), t0 = performance.now();
+    pw.style.height = from + 'px';
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      pw.style.height = (from + d * e) + 'px';
+      scrollTo(0, y0 + d * e);
+      if (t < 1) raf = requestAnimationFrame(step); else end();
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function open() {
+    if (isOpen) return; isOpen = true; aim();
+    box.classList.add('split');
+    pw.classList.remove('done', 'lift'); pw.classList.add('open'); void pw.offsetWidth; pw.classList.add('rise');
+    btn.setAttribute('aria-expanded', 'true'); vis(btn, false); vis(less, true); vis(mor, true);
+    tween(more.offsetHeight, () => { if (isOpen) { pw.style.height = 'auto'; pw.classList.add('done'); pw.classList.remove('rise'); } });
+  }
+  function close() {
+    if (!isOpen) return; isOpen = false;
+    box.classList.remove('split');
+    pw.classList.remove('done', 'rise'); void pw.offsetWidth; pw.classList.add('lift');
+    btn.setAttribute('aria-expanded', 'false'); vis(btn, true); vis(less, false); vis(mor, false);
+    tween(0, () => { if (!isOpen) { pw.classList.remove('open', 'lift'); pw.style.height = '0px'; } });
+  }
+  btn.addEventListener('click', open);
+  less.addEventListener('click', close);
+})();
+// ---- Carousel indicator: a sliding row of dots, the current car's dot stays centred ----
+// Logos later: put an <img> inside each dot's .ic element (see the commented line below).
+(function() {
+  const wrap = document.getElementById('dots'), h2 = document.querySelector('#cap h2'), S = window.UD_SLIDES || [], PITCH = 36;
+  const trk = document.createElement('div'); trk.className = 'trk'; wrap.appendChild(trk);
+  const dots = S.map(s => { const d = document.createElement('i'); d.dataset.title = s.title; const ic = document.createElement('span'); ic.className = 'ic'; d.appendChild(ic); /* ic.innerHTML = '<img src="logos/' + s.title + '.svg" alt="">' */ trk.appendChild(d); return d; });
+  function sync() {
+    let a = S.findIndex(s => s.title === h2.textContent.trim()); if (a < 0) a = 0;
+    dots.forEach((d, i) => { d.classList.toggle('on', i === a); d.style.setProperty('--o', Math.max(.1, .4 - .1 * (Math.abs(i - a) - 1)).toFixed(2)); });
+    trk.style.transform = 'translateX(' + (-(a - (S.length - 1) / 2) * PITCH) + 'px)';
+  }
+  new MutationObserver(sync).observe(h2, { childList: true, characterData: true, subtree: true });
+  sync();
+})();
+// ---- Custom scrollbar: themed thin thumb, auto-hides, draggable, click track to jump ----
+(function() {
+  const bar = document.getElementById('sbar'), th = bar.firstChild, de = document.documentElement;
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  let hideT = 0, drag = null, raf = 0;
+  const dims = () => { const ch = de.clientHeight, sh = de.scrollHeight, tr = bar.clientHeight; const h = Math.max(44, Math.min(tr, tr * ch / sh)); return { ch, sh, tr, h, max: sh - ch, room: tr - h }; };
+  function paint() {
+    raf = 0; const d = dims();
+    bar.classList.toggle('on', d.max > 2);
+    th.style.height = d.h + 'px';
+    th.style.transform = 'translateY(' + (d.max > 0 ? scrollY / d.max * d.room : 0) + 'px)';
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  function flash() { bar.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => bar.classList.remove('show'), 1200); }
+  addEventListener('scroll', () => { req(); flash(); }, { passive: true });
+  addEventListener('resize', req);
+  if ('ResizeObserver' in window) new ResizeObserver(req).observe(document.body);
+  new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  th.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const d = dims(); drag = { y: e.clientY, s: scrollY, d }; bar.classList.add('drag'); th.setPointerCapture(e.pointerId); });
+  th.addEventListener('pointermove', e => { if (!drag) return; const d = drag.d; if (d.room > 0) scrollTo(0, drag.s + (e.clientY - drag.y) / d.room * d.max); });
+  const end = () => { drag = null; bar.classList.remove('drag'); flash(); };
+  th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end);
+  bar.addEventListener('pointerdown', e => { if (e.target === th) return; const d = dims(), r = bar.getBoundingClientRect(); const k = (e.clientY - r.top - d.h / 2) / d.room; scrollTo({ top: Math.max(0, Math.min(1, k)) * d.max, behavior: 'smooth' }); });
+  paint();
+})();
+</script>
+
+<script>
+(function(){var b=document.getElementById('nismoBtn'),h=document.querySelector('#cap h2');
+function sync(){document.body.classList.toggle('gtv',h.textContent.trim()==='GT-V')}
+new MutationObserver(sync).observe(h,{childList:true,characterData:true,subtree:true});sync();
+new MutationObserver(function(){var on=document.body.classList.contains('nismo');b.textContent=on?'Back to GT-V':'Go Nismo';b.setAttribute('aria-pressed',on)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+function place(){b.style.top=(h.offsetTop+h.offsetHeight+10)+'px'}
+if(window.ResizeObserver){var ro=new ResizeObserver(place);ro.observe(h);ro.observe(b)}addEventListener('resize',place);
+b.addEventListener('click',function(){window.__nismo&&window.__nismo()});
+/* pill fades in/out together with the title */
+var last='';(function tick(){var o=getComputedStyle(h).opacity;if(o!==last){last=o;b.style.opacity=o}requestAnimationFrame(tick)})()})();
+</script>
+<script src="studio.js"></script>
+<div id="secnav" aria-label="Sections"><button type="button" data-t="who" title="U_Design">U_Design</button><button type="button" data-t="projects" title="Projects">Projects</button><button type="button" data-t="services" title="Services">Services</button></div>
+<script>
+(function() {
+  const nav = document.getElementById('secnav'), btns = [...nav.querySelectorAll('button')];
+  const secs = btns.map(b => document.getElementById(b.dataset.t));
+  let timer;
+  function update() {
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .5) cur = i; });
+    btns.forEach((b, i) => i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    clearTimeout(timer);
+    const on = cur > -1 && !document.body.classList.contains('info-open');
+    nav.classList.toggle('show', on);
+    if (on) hideLater();
+  }
+  function hideLater() {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (nav.matches(':hover')) hideLater(); else nav.classList.remove('show'); }, 2000);
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: secs[i].getBoundingClientRect().top + scrollY, behavior: 'smooth' })));
+  addEventListener('scroll', update, { passive: true });
+})();
+</script>
+</body>
+</html>
